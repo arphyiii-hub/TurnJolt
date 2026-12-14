@@ -1,3 +1,4 @@
+import { localError } from './locale.js'
 import { LLMock } from '@copilotkit/aimock'
 import { request } from 'node:http'
 import { kinds, type Kind, type Step } from './plan.js'
@@ -29,7 +30,7 @@ export class Aimock implements Replay {
       }),
     )
     const url = new URL(await this.mock.start())
-    if (url.hostname !== '127.0.0.1' || !url.port) throw Error('nonlocal engine')
+    if (url.hostname !== '127.0.0.1' || !url.port) throw localError('nonlocal engine')
     this.port = Number(url.port)
   }
   read(index: number, stream: boolean, signal: AbortSignal) {
@@ -50,10 +51,10 @@ export class Aimock implements Replay {
           res.on('error', reject)
           res.on('data', (chunk) => {
             body += chunk
-            if (body.length > 1048576) res.destroy(Error('engine limit'))
+            if (body.length > 1048576) res.destroy(localError('engine limit'))
           })
           res.on('end', () =>
-            res.statusCode === 200 ? resolve(body) : reject(Error('engine response')),
+            res.statusCode === 200 ? resolve(body) : reject(localError('engine response')),
           )
         },
       )

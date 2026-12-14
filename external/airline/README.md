@@ -1,5 +1,7 @@
 # Lost baggage with OpenAI Swarm
 
+**English · [简体中文](README.zh-CN.md)**
+
 This is the [Swarm airline sample](https://github.com/openai/swarm/tree/6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22/examples/airline) at commit `6af0b4caf37dca4526dfd98e9fbd8ce36e7eeb22`. [MIT](upstream/LICENSE) © 2024 OpenAI. The nine Python files are unmodified framework, agent, policy and tool sources. The [source manifest](source.json) lists the original blob IDs. The test verifies the nine Git blob IDs before launching the sample. No upstream installer or interactive CLI is run.
 
 [run.py](run.py) replaces interactive input with a synthetic lost-bag request. Real `Swarm.run` and `openai==1.109.1` first serialize a normal trace through an in-memory HTTPX transport. The [TypeScript SDK consumer](airline.test.mjs) freezes those pairs for the run and serves them over loopback to four fresh child processes. The test checks the final response, returned agent, HTTP attempt count and actual Python function entries. A request hook checks the URL and a Python audit hook restricts socket connections. Children receive no inherited API credentials. Redirects, environment proxies and retries are disabled.

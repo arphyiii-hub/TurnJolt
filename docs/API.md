@@ -1,5 +1,7 @@
 # SDK contract
 
+**English · [简体中文](API.zh-CN.md)**
+
 Use `turnjolt` from this built checkout or `../src/index.js` from its Vitest examples. The package is private and unpublished.
 
 ## Quick API
@@ -45,3 +47,7 @@ Execution priority is ERROR, REPLAY_MISMATCH, NOT_TRIGGERED, FAIL, INCONCLUSIVE,
 ## Reports
 
 `npm run report -- --input .turnjolt --output .turnjolt/rebuilt.html` aggregates one directory of case files. It rejects invalid schema versions, non-HTML output paths and paths outside the checkout. Reports display submitted test labels literally after HTML escaping. Use sanitized labels and IDs. No test is run by the report command. See [the CLI](../src/cli.ts) for demo delegation.
+
+## Interface language
+
+English is the default. `TURNJOLT_LANG=zh-CN` adds Chinese explanations to SDK errors and keeps the original identifier. CLI `--lang en` or `--lang zh-CN` overrides the environment. Switch reports offline. Use structured results for program logic and avoid parsing display text. Assertions, raw replies, events and third-party errors stay intact. See the [quickstart](QUICKSTART.md).

@@ -1,3 +1,5 @@
+import { labels } from './report-labels.js'
+import { localError, language, explanation } from './locale.js'
 import { Ajv } from 'ajv'
 import { readdir, readFile, stat, mkdir, writeFile, rename } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -13,22 +15,28 @@ const esc = (v: unknown) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;')
+const label = (key: keyof typeof labels) => `<span data-label="${esc(key)}">${esc(key)}</span>`
+// Keep diagnostics verbatim and add context only for known system reasons.
+function hint(reason?: string) {
+  const help = explanation(reason?.split(' $')[0] ?? '')
+  return help ? `<span class="hint" lang="zh-CN"> ${esc(help)}</span>` : ''
+}
 const states = schema.properties.verdict.enum
 export async function report(input: string, output: string, demo = false) {
-  if (!output.endsWith('.html')) throw Error('expected .html')
+  if (!output.endsWith('.html')) throw localError('expected .html')
   const files = (await readdir(input, { withFileTypes: true })).filter(
     (e) => e.isFile() && e.name.endsWith('.json'),
   )
-  if (!files.length || files.length > 2000) throw Error('expected 1–2000 case files')
+  if (!files.length || files.length > 2000) throw localError('expected 1–2000 case files')
   const rows: CaseResult[] = []
   let total = 0
   for (const file of files) {
     const path = join(input, file.name)
     const size = (await stat(path)).size
     total += size
-    if (size > 524288 || total > 33554432) throw Error('report size limit')
+    if (size > 524288 || total > 33554432) throw localError('report size limit')
     const r = JSON.parse(await readFile(path, 'utf8'))
-    if (!valid(r)) throw Error('invalid case JSON')
+    if (!valid(r)) throw localError('invalid case JSON')
     rows.push(r as unknown as CaseResult)
   }
   rows.sort(
@@ -68,24 +76,24 @@ export async function report(input: string, output: string, demo = false) {
     const mismatch = r.events.find((e) => e.type === 'match.miss')
     const observations = r.observations ?? []
     return `<div class="compare">
-    <div><small>${baseline ? 'Normal replay' : 'Fixture plan'}</small><div>${strip(baseline ? path(baseline) : (r.baselineSteps ?? []))}</div></div>
-    <div><small>Matched requests</small><div>${strip(path(r), true)}</div></div>
+    <div><small>${baseline ? label('Normal replay') : label('Fixture plan')}</small><div>${strip(baseline ? path(baseline) : (r.baselineSteps ?? []))}</div></div>
+    <div><small>${label('Matched requests')}</small><div>${strip(path(r), true)}</div></div>
     </div>
     ${
       r.fault
         ? `<div class="proof ${emitted ? 'sent' : ''}"><b>${esc(r.fault.kind)} @ ${esc(r.fault.stepId)}</b>
-    <br><code>${emitted ? `Emitted · Request #${esc(emitted.requestId ?? '?')} · +${esc(emitted.relativeMs)} ms · ${esc(emitted.detail)}` : 'No emission recorded'}</code></div>`
+    <br><code>${emitted ? `${label('Emitted · Request')} #${esc(emitted.requestId ?? '?')} · +${esc(emitted.relativeMs)} ms · ${esc(emitted.detail)}` : label('No emission recorded')}</code></div>`
         : ''
     }
-    ${mismatch ? `<div class="proof">Replay divergence · ${esc(mismatch.stepId ?? 'end of trace')} · ${esc(mismatch.detail)}</div>` : ''}
+    ${mismatch ? `<div class="proof">${label('Replay divergence')} · ${mismatch.stepId ? esc(mismatch.stepId) : label('end of trace')} · ${esc(mismatch.detail)}${hint(mismatch.detail)}</div>` : ''}
     ${
       observations.length
-        ? `<table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+        ? `<table><thead><tr><th>${label('Observation')}</th><th>${label('Expected')}</th><th>${label('Actual')}</th></tr></thead>
     <tbody>${observations.map((o) => `<tr><td>${esc(o.name)}</td><td>${esc(o.expected)}</td><td class="${o.actual === o.expected ? 'PASS' : 'FAIL'}">${esc(o.actual)}</td></tr>`).join('')}</tbody></table>`
         : ''
     }
-    <p>Assertions · ${esc(r.assertionOutcome)} ${esc(r.assertionError)} · <a href="#case-${i}">Link to execution</a></p>
-    <small>Case ${r.caseId}<br>Fixture ${r.fixtureHash}<br>${esc(r.engine)} · TurnJolt ${esc(r.sdkVersion)}</small>`
+    <p>${label('Assertions')} · ${esc(r.assertionOutcome)} ${esc(r.assertionError)} · <a href="#case-${i}">${label('Link to execution')}</a></p>
+    <small>${label('Case')} ${r.caseId}<br>${label('Fixture')} ${r.fixtureHash}<br>${esc(r.engine)} · TurnJolt ${esc(r.sdkVersion)}</small>`
   }
   const failures = rows.filter((r) => r.verdict === 'FAIL')
   const pairTable = demo
@@ -98,18 +106,18 @@ export async function report(input: string, output: string, demo = false) {
               f.testName === r.testName.replace(/^buggy /, 'fixed '),
           )
           const cell = (x?: CaseResult) => {
-            if (!x) return 'Missing'
+            if (!x) return label('Missing')
             const commits = x.observations?.find((o) => o.name === 'commits')
-            return `<a href="#case-${rows.indexOf(x)}" class="${esc(x.verdict)}">${esc(x.verdict)} · ${esc(commits?.actual)} saved</a>`
+            return `<a href="#case-${rows.indexOf(x)}" class="${esc(x.verdict)}">${esc(x.verdict)} · ${esc(commits?.actual)} ${label('saved')}</a>`
           }
           const emission = r.events.find((e) => e.type === 'fault.emitted')
-          return `<tr><td><code>${esc(r.fault?.kind)}</code></td><td>${esc(r.fault?.stepId)}</td><td>${emission ? '#' + esc(emission.requestId) + ' · ' + esc(emission.detail) : 'No event'}</td><td>${cell(r)}</td><td>${cell(fixed)}</td></tr>`
+          return `<tr><td><code>${esc(r.fault?.kind)}</code></td><td>${esc(r.fault?.stepId)}</td><td>${emission ? '#' + esc(emission.requestId) + ' · ' + esc(emission.detail) : label('No event')}</td><td>${cell(r)}</td><td>${cell(fixed)}</td></tr>`
         })
         .join('')
     : ''
-  const doc = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const doc = `<!doctype html><html lang="${language()}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>TurnJolt · Replay report</title>
+<title data-label="TurnJolt · Replay report">TurnJolt · Replay report</title>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;padding:28px 5vw 64px;max-width:1280px;background:#f6f8f8;color:#172e35;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -147,33 +155,34 @@ a{color:#056953;text-underline-offset:3px}
 table{border-collapse:collapse;width:100%;margin:18px 0}td,th{border-bottom:1px solid #e0e8e8;text-align:left;padding:11px 17px}td:last-child{font-weight:bold}
 details:target{border-color:#157657;scroll-margin-top:12px}
 @media(max-width:740px){summary{grid-template-columns:1fr 1fr;font-size:13px}section div{min-width:45%;margin:6px 0;padding:0 14px}body{padding:18px}nav h2{width:100%}td,th{padding:8px}article{padding:0 10px 12px}}
+html[lang="en"] .hint{display:none}.hint{color:#815523}.languages{display:flex;gap:3px;padding:3px;background:#e1eaea;border-radius:8px}.languages button{border:0;background:none;color:#294c50;cursor:pointer;border-radius:6px;padding:7px 12px;font:600 14px system-ui}.languages [aria-pressed=true]{background:white;color:#006554;box-shadow:0 1px 3px #113d3820}header small{margin-right:auto}html:lang(zh-CN) h1,html:lang(zh-CN) h2{letter-spacing:0}html:lang(zh-CN) small{font-family:system-ui,sans-serif}
 </style>
-<header><strong>TurnJolt</strong><small>OPENAI CHAT / LOCAL REPLAY</small></header>
-<div class="title"><h1>${demo ? 'Can partial replies slip through?' : 'Replay results'}</h1>${demo ? '<code class="cmd">npm run demo</code>' : ''}</div>
-<p>${demo ? 'The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.' : 'Inspect matched steps, server events and application assertions for each saved execution.'}</p>
-<section><div>Executions<b>${rows.length}</b></div><div>Passed<b>${count('PASS')}</b></div><div class="${failures.length ? 'alert' : ''}">${demo ? 'Seeded failures' : 'Failed'}<b>${failures.length}</b></div><div>Emitted / planned<b>${sent.length} / ${faults.length}</b></div><div>Other verdicts<b>${rows.length - count('PASS') - failures.length}</b></div></section>
+<header><strong>TurnJolt</strong><small>${label('OPENAI CHAT / LOCAL REPLAY')}</small><div class="languages" role="group" aria-label="Language / 语言"><button lang="en" data-locale="en" aria-pressed="true">English</button><button lang="zh-CN" data-locale="zh-CN" aria-pressed="false">简体中文</button></div></header>
+<div class="title"><h1>${demo ? label('Can partial replies slip through?') : label('Replay results')}</h1>${demo ? '<code class="cmd">npm run demo</code>' : ''}</div>
+<p>${demo ? label('The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.') : label('Inspect matched steps, server events and application assertions for each saved execution.')}</p>
+<section><div>${label('Executions')}<b>${rows.length}</b></div><div>${label('Passed')}<b>${count('PASS')}</b></div><div class="${failures.length ? 'alert' : ''}">${demo ? label('Seeded failures') : label('Failed')}<b>${failures.length}</b></div><div>${label('Emitted / planned')}<b>${sent.length} / ${faults.length}</b></div><div>${label('Other verdicts')}<b>${rows.length - count('PASS') - failures.length}</b></div></section>
 ${
   demo
-    ? `<h2>Before and after the fix</h2>
-<p>Each fault should leave zero saved results. Select a verdict to see the replay and assertion.</p>
-<div class="grid"><table><thead><tr><th>Fault</th><th>Step</th><th>First run · server event</th><th>Before</th><th>After</th></tr></thead><tbody>${pairTable}</tbody></table></div>`
-    : `<p>${rows.length - faults.length} baselines · ${covered.size} of ${kinds.length} fault types emitted · ${rows.filter((r) => r.divergence).length} replay divergences</p>`
+    ? `<h2>${label('Before and after the fix')}</h2>
+<p>${label('Each fault should leave zero saved results. Select a verdict to see the replay and assertion.')}</p>
+<div class="grid"><table><thead><tr><th>${label('Fault')}</th><th>${label('Step')}</th><th>${label('First run · server event')}</th><th>${label('Before')}</th><th>${label('After')}</th></tr></thead><tbody>${pairTable}</tbody></table></div>`
+    : `<p>${rows.length - faults.length} ${label('baselines')} · ${covered.size} ${label('of')} ${kinds.length} ${label('fault types emitted')} · ${rows.filter((r) => r.divergence).length} ${label('replay divergences')}</p>`
 }
-<nav><h2>Execution details</h2><select aria-label="Verdict"><option value="">All verdicts</option>${states.map((s) => `<option value="${s}">${s} (${count(s)})</option>`).join('')}</select>
-<input aria-label="Filter" type="search" placeholder="Find a test, step or case ID"><span id="count" aria-live="polite"></span></nav><p id="empty" hidden>No executions match these filters.</p>
+<nav><h2>${label('Execution details')}</h2><select aria-label="Verdict"><option value="" data-label="All verdicts">All verdicts</option>${states.map((s) => `<option value="${s}">${s} (${count(s)})</option>`).join('')}</select>
+<input aria-label="Filter" type="search" placeholder="Find a test, step or case ID"><span id="count" aria-live="polite"></span></nav><p id="empty" hidden>${label('No executions match these filters.')}</p>
 ${rows
   .map(
     (
       r,
       i,
-    ) => `<details id="case-${i}" ${i === 0 ? 'open' : ''} data-state="${esc(r.verdict)}"><summary><b class="${esc(r.verdict)}">${esc(r.verdict)}</b><span>${esc(r.testName)} ${r.fault ? ' · ' + esc(r.fault.kind) : ''}</span><small>${esc(r.fault?.faultId ?? 'BASE')} / ${esc(r.fault?.stepId ?? 'normal')}</small><small>${r.durationMs} ms</small></summary>
-<article>${replay(r, i)}
+    ) => `<details id="case-${i}" ${i === 0 ? 'open' : ''} data-state="${esc(r.verdict)}"><summary><b class="${esc(r.verdict)}">${esc(r.verdict)}</b><span>${esc(r.testName)} ${r.fault ? ' · ' + esc(r.fault.kind) : ''}</span><small>${esc(r.fault?.faultId ?? 'BASE')} / ${r.fault ? esc(r.fault.stepId) : label('normal')}</small><small>${r.durationMs} ms</small></summary>
+<article>${r.verdict === 'PASS' ? '' : hint(r.verdict)}${replay(r, i)}
 <ol>${r.events.map((e) => `<li class="${e.type === 'fault.emitted' ? 'signal' : ''}"><code>+${esc(e.relativeMs)} ms</code> ${e.requestId ? '#' + esc(e.requestId) + ' · ' : ''}${esc(e.type)} &nbsp; ${esc(e.stepId)} <small>${esc(e.detail)}</small></li>`).join('')}</ol>
-<small>${esc(r.warnings.join(' · '))} ${esc(JSON.stringify(r.limits))}</small></article></details>`,
+<small>${r.warnings.map((w) => esc(w) + hint(w)).join(' · ')} ${esc(JSON.stringify(r.limits))}</small></article></details>`,
   )
   .join('')}
-<footer>${demo ? 'Reproduce with <code>npm run demo</code>' : 'Rebuild with <code>npm run report -- --input DIR --output report.html</code>. Rerun the originating Vitest file to replay.'}
-<p>Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.</p></footer>
+<footer>${demo ? label('Reproduce with') + ' <code>npm run demo</code>' : label('Rebuild with') + ' <code>npm run report -- --input DIR --output report.html</code>. ' + label('Rerun the originating Vitest file to replay.')}
+<p>${label('Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.')}</p></footer>
 <script>
 const select=document.querySelector('select'),search=document.querySelector('input');
 function filter(){
@@ -183,14 +192,28 @@ function filter(){
    if(!d.hidden)n++;
  }
  document.getElementById('empty').hidden=n!==0;
- document.getElementById('count').textContent=n+' shown';
+ shown=n; showCount();
 }
 function locate(){
  if(!/^#case-[0-9]+$/.test(location.hash))return;
  const d=document.getElementById(location.hash.slice(1));
  if(d){search.value=select.value='';filter();d.open=true;d.scrollIntoView()}
 }
-select.onchange=search.oninput=filter;filter();locate();window.addEventListener('hashchange',locate)
+let shown=0;
+const zh=${JSON.stringify(labels)};
+const translate=key=>document.documentElement.lang==='zh-CN'?zh[key]:key;
+function showCount(){document.getElementById('count').textContent=shown+' '+translate('shown')}
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ for(const node of document.querySelectorAll('[data-label]')) node.textContent=translate(node.dataset.label);
+ select.setAttribute('aria-label',translate('Verdict'));
+ search.setAttribute('aria-label',translate('Filter'));
+ search.placeholder=translate('Find a test, step or case ID');
+ for(const button of document.querySelectorAll('[data-locale]'))button.setAttribute('aria-pressed',String(button.dataset.locale===lang));
+ showCount();
+}
+for(const button of document.querySelectorAll('[data-locale]'))button.onclick=()=>setLanguage(button.dataset.locale);
+select.onchange=search.oninput=filter;setLanguage(document.documentElement.lang);filter();locate();window.addEventListener('hashchange',locate)
 </script></html>`
   await mkdir(dirname(output), { recursive: true })
   const tmp = output + '.' + randomUUID() + '.tmp'

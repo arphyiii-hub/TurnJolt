@@ -1,3 +1,4 @@
+import { localError } from './locale.js'
 import {
   faultCases,
   hash,
@@ -34,7 +35,7 @@ type Session = Omit<Options, 'fixture' | 'scenario' | 'adapter'>
 export function matrix(source: Fixture, options: Planner & Session = {}) {
   const fixture = structuredClone(source)
   const { kinds, steps, clientTimeoutMs, maxCases = 50, ...settings } = options
-  if (!Number.isInteger(maxCases) || maxCases < 1 || maxCases > 320) throw Error('invalid maxCases')
+  if (!Number.isInteger(maxCases) || maxCases < 1 || maxCases > 320) throw localError('invalid maxCases')
   const plans = faultCases(fixture, { kinds, steps, clientTimeoutMs, maxCases: 320 })
   const eligible = plans.filter((p) => !p.applicabilityReason)
   const cases = eligible.slice(0, maxCases).map((scenario) => ({
@@ -63,6 +64,6 @@ export function inject(
     clientTimeoutMs,
   })
   const eligible = plans.filter((p) => !p.applicabilityReason)
-  if (eligible.length > 1) throw Error('ambiguous target: specify step or use matrix')
+  if (eligible.length > 1) throw localError('ambiguous target: specify step or use matrix')
   return withFault({ ...settings, fixture, scenario: eligible[0] ?? plans[0] }, run)
 }

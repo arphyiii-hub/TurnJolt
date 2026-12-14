@@ -1,5 +1,7 @@
 # Local test boundary
 
+**English · [简体中文](SECURITY.zh-CN.md)**
+
 Run trusted code and synthetic fixtures in an isolated checkout. Supply no model credentials. Keep install and test phases separate. The examples use the explicit loopback URL, a fake key, a fixed POST path, no HTTP redirects and zero client retries. The default adapter uses a separate local aimock per case. No upstream record mode, replay downloads, telemetry or real tool side effects are needed.
 
 The gateway rejects nonmatching host, path, method, browser origins and request bodies. It never forwards request headers or an application URL. Socket monitoring in `scripts/probe.mjs` covers Node TCP calls in that probe only. Test callbacks, custom adapters and third-party packages remain executable code. Use an OS sandbox blocking egress if your environment requires a hard network boundary.

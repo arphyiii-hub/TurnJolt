@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TurnJolt · Replay report</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:28px 5vw 64px;max-width:1280px;background:#f6f8f8;color:#172e35;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,section,.title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.title{justify-content:space-between}header{border-bottom:1px solid #cdd9d9;padding-bottom:18px}
+strong{display:flex;align-items:center;gap:12px;letter-spacing:-.8px;font-size:22px}
+strong:before{content:"";display:inline-block;width:25px;height:24px;transform:skew(-15deg);background:linear-gradient(90deg,#0c7467 24%,transparent 24% 38%,#0c7467 38% 62%,transparent 62% 76%,#0c7467 76%);clip-path:polygon(0 26%,38% 26%,38% 0,62% 0,62% 42%,100% 42%,100% 85%,62% 85%,62% 100%,38% 100%,38% 74%,0 74%)}
+small,code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+header small,th{font:600 12px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#50696c}
+h1,h2{line-height:1.16;margin:0;font-weight:650;letter-spacing:-.04em}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:23px}
+.title{margin-top:32px}.cmd{background:white;border:1px solid #c8d6d6;padding:8px 14px;border-radius:6px;user-select:all}
+p{color:#486065;margin:10px 0 20px}
+section{gap:0;background:#102f35;color:#fff;border-radius:10px;padding:21px 0;margin:24px 0 30px}
+section div{padding:0 24px;flex:1;border-left:1px solid #3d555a;font-size:13px;color:#d2dfe0;white-space:nowrap}
+section div:first-child{border:0}section b{display:block;font-size:31px;letter-spacing:-1px;color:white;line-height:1.25}
+section div:nth-child(2) b{color:#85edcb}section div.alert b{color:#ffab92}
+nav{margin:32px 0 14px}nav h2{margin-right:auto}select,input{color:inherit;background:white;font:inherit;padding:8px 12px;border:1px solid #bccccc;border-radius:6px;max-width:100%}
+input{width:290px}#count{min-width:68px;color:#53696d;font-size:14px}
+summary{display:grid;align-items:center;grid-template-columns:164px 2fr 1fr 75px;gap:12px;cursor:pointer;padding:16px;overflow-wrap:anywhere}
+summary:hover,tr:hover{background:#f0f7f6}:focus-visible{outline:3px solid #077c71;outline-offset:2px}
+details,.grid{background:white;border-radius:9px;margin:8px 0;border:1px solid #d2dddd}
+summary b{font-size:12px;color:#725200}summary b:before{content:'▸  '}details[open] summary b:before{content:'▾  '}
+.FAIL{color:#ab351e}.PASS{color:#00654d}
+article{padding:2px 18px 18px;overflow-wrap:anywhere;border-top:1px solid #dde5e8}
+ol{list-style:none;margin:14px 0;padding:0;border-left:2px solid #bcc9d3}
+li{padding:5px 12px}li code{display:inline-block;min-width:68px}.signal{background:#e0f6ef;color:#075445}footer{margin-top:28px}
+a{color:#056953;text-underline-offset:3px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:16px 0}
+.compare>div{padding:14px;background:#f2f5f8;border-radius:8px}.compare small{display:block;color:#536476;margin-bottom:8px}
+.step{display:inline-block;background:white;padding:3px 9px;border:1px solid #bac9d4;border-radius:5px}.target{background:#15394d;color:white}
+.proof{border-left:4px solid #be5c1a;padding:10px 15px;background:#fff6ed;margin:10px 0}.sent{background:#e6f7f1;border-color:#157657}
+.grid{overflow:auto;margin-top:16px}.grid table{margin:0;white-space:nowrap}.grid a{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor}
+.grid a:hover{border-bottom-style:solid}.grid th{background:#eaf0f0}.grid tr:last-child td{border:0}
+table{border-collapse:collapse;width:100%;margin:18px 0}td,th{border-bottom:1px solid #e0e8e8;text-align:left;padding:11px 17px}td:last-child{font-weight:bold}
+details:target{border-color:#157657;scroll-margin-top:12px}
+@media(max-width:740px){summary{grid-template-columns:1fr 1fr;font-size:13px}section div{min-width:45%;margin:6px 0;padding:0 14px}body{padding:18px}nav h2{width:100%}td,th{padding:8px}article{padding:0 10px 12px}}
+</style>
+<header><strong>TurnJolt</strong><small>OPENAI CHAT / LOCAL REPLAY</small></header>
+<div class="title"><h1>Replay results</h1></div>
+<p>Inspect matched steps, server events and application assertions for each saved execution.</p>
+<section><div>Executions<b>4</b></div><div>Passed<b>4</b></div><div class="">Failed<b>0</b></div><div>Emitted / planned<b>3 / 3</b></div><div>Other verdicts<b>0</b></div></section>
+<p>1 baselines · 3 of 10 fault types emitted · 0 replay divergences</p>
+<nav><h2>Execution details</h2><select aria-label="Verdict"><option value="">All verdicts</option><option value="PASS">PASS (4)</option><option value="FAIL">FAIL (0)</option><option value="NOT_TRIGGERED">NOT_TRIGGERED (0)</option><option value="REPLAY_MISMATCH">REPLAY_MISMATCH (0)</option><option value="INCONCLUSIVE">INCONCLUSIVE (0)</option><option value="ERROR">ERROR (0)</option><option value="UNSUPPORTED">UNSUPPORTED (0)</option><option value="SKIPPED">SKIPPED (0)</option></select>
+<input aria-label="Filter" type="search" placeholder="Find a test, step or case ID"><span id="count" aria-live="polite"></span></nav><p id="empty" hidden>No executions match these filters.</p>
+<details id="case-0" open data-state="PASS"><summary><b class="PASS">PASS</b><span>Airline / http.rateLimit  · http.rateLimit</span><small>FT01 / search</small><small>2591 ms</small></summary>
+<article><div class="compare">
+    <div><small>Fixture plan</small><div><span class="step ">transfer</span> → <span class="step ">search</span> → <span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">transfer</span> → <span class="step target">search</span></div></div>
+    </div>
+    <div class="proof sent"><b>http.rateLimit @ search</b>
+    <br><code>Emitted · Request #2 · +2361 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>baggageSearches</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-0">Link to execution</a></p>
+    <small>Case 1367536749e06da0e62729c9c42da3ab4fb6629b5297faba571865c042bd97e6<br>Fixture a9bf490cc7afce0faef17885eb6ae0e8354f260e0c072e20b80551ab55a907ae<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; search <small>http.rateLimit</small></li><li class=""><code>+2325 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+2326 ms</code> #1 · match.success &nbsp; transfer <small></small></li><li class=""><code>+2330 ms</code> #1 · engine.completed &nbsp; transfer <small>journal=1 baseline=1ba8bb15b73787e0</small></li><li class=""><code>+2330 ms</code> #1 · response.completed &nbsp; transfer <small>200</small></li><li class=""><code>+2355 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+2355 ms</code> #2 · match.success &nbsp; search <small></small></li><li class=""><code>+2355 ms</code> #2 · fault.armed &nbsp; search <small></small></li><li class=""><code>+2360 ms</code> #2 · engine.completed &nbsp; search <small>journal=2 baseline=a484fa2bb6706014</small></li><li class="signal"><code>+2361 ms</code> #2 · fault.emitted &nbsp; search <small>HTTP 429 bytes=37 hash=117a3d694b0fb2bd</small></li><li class=""><code>+2361 ms</code> #2 · response.completed &nbsp; search <small>429</small></li><li class=""><code>+2590 ms</code> client.observed &nbsp;  <small>baggageSearches</small></li><li class=""><code>+2591 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+2591 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:22000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-1"  data-state="PASS"><summary><b class="PASS">PASS</b><span>Airline / http.unavailable  · http.unavailable</span><small>FT02 / search</small><small>2557 ms</small></summary>
+<article><div class="compare">
+    <div><small>Fixture plan</small><div><span class="step ">transfer</span> → <span class="step ">search</span> → <span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">transfer</span> → <span class="step target">search</span></div></div>
+    </div>
+    <div class="proof sent"><b>http.unavailable @ search</b>
+    <br><code>Emitted · Request #2 · +2329 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>baggageSearches</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-1">Link to execution</a></p>
+    <small>Case 9e93766b9ba922b0f8c9edea212ca3d6221b61a418aa3a74a4df89ad555523fd<br>Fixture a9bf490cc7afce0faef17885eb6ae0e8354f260e0c072e20b80551ab55a907ae<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; search <small>http.unavailable</small></li><li class=""><code>+2297 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+2297 ms</code> #1 · match.success &nbsp; transfer <small></small></li><li class=""><code>+2300 ms</code> #1 · engine.completed &nbsp; transfer <small>journal=1 baseline=1ba8bb15b73787e0</small></li><li class=""><code>+2300 ms</code> #1 · response.completed &nbsp; transfer <small>200</small></li><li class=""><code>+2325 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+2325 ms</code> #2 · match.success &nbsp; search <small></small></li><li class=""><code>+2325 ms</code> #2 · fault.armed &nbsp; search <small></small></li><li class=""><code>+2328 ms</code> #2 · engine.completed &nbsp; search <small>journal=2 baseline=a484fa2bb6706014</small></li><li class="signal"><code>+2329 ms</code> #2 · fault.emitted &nbsp; search <small>HTTP 503 bytes=37 hash=10786df8963746fc</small></li><li class=""><code>+2329 ms</code> #2 · response.completed &nbsp; search <small>503</small></li><li class=""><code>+2556 ms</code> client.observed &nbsp;  <small>baggageSearches</small></li><li class=""><code>+2557 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+2557 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:22000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-2"  data-state="PASS"><summary><b class="PASS">PASS</b><span>Airline / normal </span><small>BASE / normal</small><small>3223 ms</small></summary>
+<article><div class="compare">
+    <div><small>Fixture plan</small><div><span class="step ">transfer</span> → <span class="step ">search</span> → <span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">transfer</span> → <span class="step ">search</span> → <span class="step ">answer</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>baggageSearches</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-2">Link to execution</a></p>
+    <small>Case 1b341e63785dc88e42d40ac4962bd3066a3f6ca6edcf9ee6afef6a9221995df2<br>Fixture a9bf490cc7afce0faef17885eb6ae0e8354f260e0c072e20b80551ab55a907ae<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+12 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2919 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+2920 ms</code> #1 · match.success &nbsp; transfer <small></small></li><li class=""><code>+2936 ms</code> #1 · engine.completed &nbsp; transfer <small>journal=1 baseline=1ba8bb15b73787e0</small></li><li class=""><code>+2937 ms</code> #1 · response.completed &nbsp; transfer <small>200</small></li><li class=""><code>+2963 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+2963 ms</code> #2 · match.success &nbsp; search <small></small></li><li class=""><code>+2967 ms</code> #2 · engine.completed &nbsp; search <small>journal=2 baseline=a484fa2bb6706014</small></li><li class=""><code>+2967 ms</code> #2 · response.completed &nbsp; search <small>200</small></li><li class=""><code>+2982 ms</code> #3 · request.received &nbsp;  <small>3</small></li><li class=""><code>+2982 ms</code> #3 · match.success &nbsp; answer <small></small></li><li class=""><code>+2985 ms</code> #3 · engine.completed &nbsp; answer <small>journal=3 baseline=74cbdcf420fff1e1</small></li><li class=""><code>+2985 ms</code> #3 · response.completed &nbsp; answer <small>200</small></li><li class=""><code>+3221 ms</code> client.observed &nbsp;  <small>baggageSearches</small></li><li class=""><code>+3223 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+3223 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:22000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-3"  data-state="PASS"><summary><b class="PASS">PASS</b><span>Airline / tool.invalidArguments  · tool.invalidArguments</span><small>FT07 / search</small><small>2675 ms</small></summary>
+<article><div class="compare">
+    <div><small>Fixture plan</small><div><span class="step ">transfer</span> → <span class="step ">search</span> → <span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">transfer</span> → <span class="step target">search</span></div></div>
+    </div>
+    <div class="proof sent"><b>tool.invalidArguments @ search</b>
+    <br><code>Emitted · Request #2 · +2479 ms · invalid arguments at call 0 bytes=280 hash=cff1e3b3135334e6</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>baggageSearches</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-3">Link to execution</a></p>
+    <small>Case 01a2a54b70fc3138c4eda071f70adebbb73ba92006156dcd7126cff2797e1864<br>Fixture a9bf490cc7afce0faef17885eb6ae0e8354f260e0c072e20b80551ab55a907ae<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; search <small>tool.invalidArguments</small></li><li class=""><code>+2449 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+2449 ms</code> #1 · match.success &nbsp; transfer <small></small></li><li class=""><code>+2452 ms</code> #1 · engine.completed &nbsp; transfer <small>journal=1 baseline=1ba8bb15b73787e0</small></li><li class=""><code>+2452 ms</code> #1 · response.completed &nbsp; transfer <small>200</small></li><li class=""><code>+2475 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+2476 ms</code> #2 · match.success &nbsp; search <small></small></li><li class=""><code>+2476 ms</code> #2 · fault.armed &nbsp; search <small></small></li><li class=""><code>+2479 ms</code> #2 · engine.completed &nbsp; search <small>journal=2 baseline=a484fa2bb6706014</small></li><li class="signal"><code>+2479 ms</code> #2 · fault.emitted &nbsp; search <small>invalid arguments at call 0 bytes=280 hash=cff1e3b3135334e6</small></li><li class=""><code>+2479 ms</code> #2 · response.completed &nbsp; search <small>200</small></li><li class=""><code>+2674 ms</code> client.observed &nbsp;  <small>baggageSearches</small></li><li class=""><code>+2675 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+2675 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:22000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details>
+<footer>Rebuild with <code>npm run report -- --input DIR --output report.html</code>. Rerun the originating Vitest file to replay.
+<p>Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.</p></footer>
+<script>
+const select=document.querySelector('select'),search=document.querySelector('input');
+function filter(){
+ let n=0;
+ for(const d of document.querySelectorAll('details')){
+   d.hidden=!!(select.value&&select.value!==d.dataset.state)||!d.textContent.toLowerCase().includes(search.value.toLowerCase());
+   if(!d.hidden)n++;
+ }
+ document.getElementById('empty').hidden=n!==0;
+ document.getElementById('count').textContent=n+' shown';
+}
+function locate(){
+ if(!/^#case-[0-9]+$/.test(location.hash))return;
+ const d=document.getElementById(location.hash.slice(1));
+ if(d){search.value=select.value='';filter();d.open=true;d.scrollIntoView()}
+}
+select.onchange=search.oninput=filter;filter();locate();window.addEventListener('hashchange',locate)
+</script></html>

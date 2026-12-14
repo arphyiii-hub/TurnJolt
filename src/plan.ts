@@ -1,3 +1,4 @@
+import { localError } from './locale.js'
 import { createHash } from 'node:crypto'
 import { Ajv } from 'ajv'
 import schema from './fixture.schema.json' with { type: 'json' }
@@ -56,19 +57,19 @@ export function validate(f: Fixture) {
       typeof v === 'symbol' ||
       (typeof v === 'number' && !Number.isFinite(v))
     )
-      throw Error('expected JSON')
+      throw localError('expected JSON')
     return v
   })
   if (Buffer.byteLength(json) > 524288 || !valid(f) || canonical(f) !== canonical(JSON.parse(json)))
-    throw Error('invalid fixture')
+    throw localError('invalid fixture')
   const ids = new Set(),
     routes = new Set()
   for (const s of [...f.steps, ...(f.recoveryBranches ?? []).flatMap((b) => b.steps)]) {
-    if (ids.has(s.stepId) || !!s.matcher.stream !== !!s.response.events) throw Error('invalid step')
+    if (ids.has(s.stepId) || !!s.matcher.stream !== !!s.response.events) throw localError('invalid step')
     ids.add(s.stepId)
     const list = calls(s.response.json)
     if (!Array.isArray(list) || new Set(list.map((c) => c.id)).size !== list.length)
-      throw Error('invalid calls')
+      throw localError('invalid calls')
     for (const c of list) {
       if (
         c.type !== 'function' ||
@@ -78,14 +79,14 @@ export function validate(f: Fixture) {
         !c.function.name ||
         typeof c.function.arguments !== 'string'
       )
-        throw Error('invalid call')
+        throw localError('invalid call')
       JSON.parse(c.function.arguments)
     }
   }
   for (const b of f.recoveryBranches ?? []) {
     const key = b.after + '/' + b.kind
     if (routes.has(key) || !kinds.includes(b.kind) || !f.steps.some((s) => s.stepId === b.after))
-      throw Error('invalid recovery')
+      throw localError('invalid recovery')
     routes.add(key)
   }
 }
@@ -136,12 +137,12 @@ export function faultCases(
   validate(f)
   const timeout = options.clientTimeoutMs
   if (timeout !== undefined && (!Number.isInteger(timeout) || timeout < 20 || timeout > 5000))
-    throw Error('invalid timeout')
+    throw localError('invalid timeout')
   if (
     options.kinds?.some((k) => !kinds.includes(k)) ||
     options.steps?.some((id) => !f.steps.some((s) => s.stepId === id))
   )
-    throw Error('unknown filter')
+    throw localError('unknown filter')
   const baselineHash = hash(f)
   const plans = f.steps.flatMap((step, index) =>
     kinds
@@ -175,7 +176,7 @@ export function faultCases(
       }),
   )
   const max = options.maxCases ?? 50
-  if (!Number.isInteger(max) || max < 1 || max > 320) throw Error('invalid maxCases')
+  if (!Number.isInteger(max) || max < 1 || max > 320) throw localError('invalid maxCases')
   return Object.assign(plans.slice(0, max), { truncated: Math.max(0, plans.length - max) })
 }
 export type CasePlan = ReturnType<typeof faultCases>[number]

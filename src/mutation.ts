@@ -1,3 +1,4 @@
+import { localError } from './locale.js'
 import { calls, canonical, hash, toolNames, type Step, type Kind } from './plan.js'
 
 export function mutate(steps: Step[], i: number, kind: Kind | undefined, wire: string) {
@@ -16,14 +17,14 @@ export function mutate(steps: Step[], i: number, kind: Kind | undefined, wire: s
       frames.pop() !== '[DONE]' ||
       canonical(frames.map((s) => JSON.parse(s))) !== canonical(expected.events)
     )
-      throw Error('SSE drift')
+      throw localError('SSE drift')
     if (kind === 'stream.disconnect') {
       data = 'data: ' + frames[0] + '\n\n'
       detail = 'events=1 done=false'
     }
   } else {
     const json = JSON.parse(wire)
-    if (canonical(json) !== canonical(expected.json)) throw Error('JSON drift')
+    if (canonical(json) !== canonical(expected.json)) throw localError('JSON drift')
     if (kind === 'response.invalidJson') {
       data = '{"choices":['
       detail = 'invalid JSON'

@@ -2,7 +2,7 @@
 
 **Turn one healthy AI trace into reproducible failure tests.**
 
-[简体中文](README.zh-CN.md) · [SDK reference](docs/API.md) · [Sample report](docs/demo.html)
+**English · [简体中文](README.zh-CN.md)** · [Quickstart](docs/QUICKSTART.md) · [SDK reference](docs/API.md) · [Sample report](docs/demo.html)
 
 When the stream stops after one token, does your app save it as a complete answer? TurnJolt turns a successful OpenAI Chat Completions exchange into a fault matrix and lets you check the outcome in Vitest. No live model or API key required.
 
@@ -16,6 +16,8 @@ npm run demo
 ```
 
 Open **`.turnjolt/report.html`** directly in a browser. Select a verdict to compare the normal and faulted paths, request number, server event and application assertion. Each run saves JSON in a fresh directory under `.turnjolt/demo/`.
+
+Switch between English and 简体中文 offline. Run `npm run demo -- --lang zh-CN` to start in Chinese. `--lang en` restores English and takes priority over `TURNJOLT_LANG`. Only interface text changes. Verdict codes, assertions and raw events stay intact.
 
 ![TurnJolt recorded one unsafe save before each fix and zero after](docs/turnjolt.png)
 
@@ -67,7 +69,7 @@ The planner picks eligible steps. Check `excluded` and `truncated` for gaps. Run
 
 ## Scope and trade-offs
 
-[Ten faults](src/plan.ts) cover Chat Completions POST, JSON, SSE and non-streaming tool calls. No production recording, semantic scoring or machine-wide network isolation. Windows worker interruptions are documented. Linux verification is pending.
+[Ten faults](src/plan.ts) cover Chat Completions POST, JSON, SSE and non-streaming tool calls. No production recording, semantic scoring or machine-wide network isolation. GitHub Actions has completed the replay suite on Windows 2025 and Ubuntu 24.04. Local Windows workers have occasionally exited early.
 
 For a few hand-written responses, direct [aimock](https://github.com/CopilotKit/aimock) or [mock-llm](https://github.com/AndrewFooteQA/mock-llm) may suffice. TurnJolt builds on aimock with strict multi-turn matching, matrices and verdict evidence. All four drivers caught the same seeded failures in our [historical comparison](docs/COMPARISON.md). TurnJolt took the longest in the selected runs.
 

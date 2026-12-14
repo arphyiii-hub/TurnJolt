@@ -1,5 +1,7 @@
 # Run the framework examples
 
+**English · [简体中文](INTEGRATIONS.zh-CN.md)**
+
 ## Vercel AI SDK
 
 From the repository root with Node 24, install the two dependency trees separately. The first two commands may access the registry.

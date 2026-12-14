@@ -1,5 +1,7 @@
 # Reproducing the four-driver comparison
 
+**English · [简体中文](COMPARISON.zh-CN.md)**
+
 These are archived Windows measurements from the alpha series. The public snapshot maps the SDK driver label to `turnjolt`. It retains all 1,095 business observations and 160 diagnostic records, including incomplete runs. The [data](../benchmarks/archive) predates the last changes to baseline completeness and contradictory observations. It has not been rerun as a complete beta benchmark.
 
 ## Inspect the data or run it again

@@ -1,3 +1,4 @@
+import { localError, describe } from './locale.js'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { once } from 'node:events'
 import { mkdir, rename, writeFile } from 'node:fs/promises'
@@ -44,7 +45,7 @@ export class CaseError extends Error {
     readonly result: CaseResult,
     cause: unknown,
   ) {
-    super(result.verdict + ' ' + result.caseId, { cause })
+    super(describe(result.verdict) + ' ' + result.caseId, { cause })
   }
 }
 export type CaseResult = Awaited<ReturnType<typeof withFault>>
@@ -53,12 +54,12 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
     opts.testName !== undefined &&
     (typeof opts.testName !== 'string' || opts.testName.length > 160)
   )
-    throw Error('invalid test name')
+    throw localError('invalid test name')
   const dir = safe(opts.output ?? '.turnjolt')
   const f = structuredClone(opts.fixture),
     supplied = opts.scenario
   validate(f)
-  if (supplied && supplied.baselineHash !== hash(f)) throw Error('stale scenario')
+  if (supplied && supplied.baselineHash !== hash(f)) throw localError('stale scenario')
   const plan =
     supplied &&
     faultCases(f, {
@@ -66,7 +67,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
       kinds: [supplied.fault.kind],
       clientTimeoutMs: supplied.fault.params.clientTimeoutMs ?? undefined,
     })[0]
-  if (supplied && (!plan || canonical(supplied) !== canonical(plan))) throw Error('stale scenario')
+  if (supplied && (!plan || canonical(supplied) !== canonical(plan))) throw localError('stale scenario')
   const deadline = opts.deadlineMs ?? 10000,
     max = opts.maxRequests ?? 32
   if (
@@ -77,7 +78,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
     max < 1 ||
     max > 128
   )
-    throw Error('invalid limits')
+    throw localError('invalid limits')
   const branch = f.recoveryBranches?.find(
     (b) => b.after === plan?.fault.stepId && b.kind === plan.fault.kind,
   )
@@ -122,7 +123,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
     warnings.push(reason)
     cause ??= error
     controller.abort()
-    rejectSession(Error(reason))
+    rejectSession(localError(reason))
   }
   const pending = new Set<Promise<void>>()
   const timer = setTimeout(() => stop('deadline exceeded, callback may still run'), deadline)
@@ -247,7 +248,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
     void p.finally(() => pending.delete(p))
   })
   const expectTriggered = () => {
-    if (!emitted) throw Error('NOT_TRIGGERED')
+    if (!emitted) throw localError('NOT_TRIGGERED')
   }
   const unsupported =
     plan?.applicabilityReason ??
@@ -267,7 +268,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
     server.listen(0, '127.0.0.1')
     await once(server, 'listening')
     const addr = server.address()
-    if (!addr || typeof addr === 'string') throw Error('bind')
+    if (!addr || typeof addr === 'string') throw localError('bind')
     baseURL = 'http://127.0.0.1:' + addr.port + '/v1'
     log('session.start')
     if (plan) log('fault.planned', plan.fault.stepId, plan.fault.kind)
@@ -289,7 +290,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
             observations.length >= 32 ||
             ![expected, actual].every((v) => typeof v === 'boolean' || Number.isFinite(v))
           )
-            throw Error('invalid observation')
+            throw localError('invalid observation')
           observations.push({ name, expected, actual })
           log('client.observed', undefined, name)
         },
@@ -326,7 +327,7 @@ export async function withFault(opts: Options, run: (lab: Lab) => Promise<void>)
       await Promise.race([
         cleanup(),
         new Promise((_, reject) => {
-          guard = setTimeout(() => reject(Error('cleanup')), 1500)
+          guard = setTimeout(() => reject(localError('cleanup')), 1500)
         }),
       ])
     } catch (e) {

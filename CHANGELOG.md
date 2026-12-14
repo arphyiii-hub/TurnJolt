@@ -1,12 +1,14 @@
 # TurnJolt changelog
 
+**English · [简体中文](CHANGELOG.zh-CN.md)**
+
 ## 0.1.0-beta.1 · 2026-12-14 · unpublished
 
 - Use `turnjolt` as the package import and `.turnjolt/` as the default evidence directory. Test commands split SDK checks and examples into separate Vitest processes.
 - Run the build and automatic matrix together with `npm run demo`. The demo uses Vitest threads and refreshes `.turnjolt/report.html`.
 - Compare actual writes and server events before and after the fix in a self-contained report.
 - Verify a Swarm airline handoff and three injected failures alongside the Vercel provider example.
-- Added bilingual guides, contribution templates, dependency texts and package checks. The ten faults and SDK signatures are unchanged.
+- Added bilingual guides, contribution templates, dependency texts and package checks. Switch reports offline and choose the CLI and SDK error language. The ten faults and SDK signatures are unchanged.
 
 ## 0.1.0-alpha.2 · 2026-12-14 · local candidate
 

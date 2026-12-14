@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>TurnJolt · Replay report</title>
+<title data-label="TurnJolt · Replay report">TurnJolt · Replay report</title>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;padding:28px 5vw 64px;max-width:1280px;background:#f6f8f8;color:#172e35;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -38,247 +38,248 @@ a{color:#056953;text-underline-offset:3px}
 table{border-collapse:collapse;width:100%;margin:18px 0}td,th{border-bottom:1px solid #e0e8e8;text-align:left;padding:11px 17px}td:last-child{font-weight:bold}
 details:target{border-color:#157657;scroll-margin-top:12px}
 @media(max-width:740px){summary{grid-template-columns:1fr 1fr;font-size:13px}section div{min-width:45%;margin:6px 0;padding:0 14px}body{padding:18px}nav h2{width:100%}td,th{padding:8px}article{padding:0 10px 12px}}
+html[lang="en"] .hint{display:none}.hint{color:#815523}.languages{display:flex;gap:3px;padding:3px;background:#e1eaea;border-radius:8px}.languages button{border:0;background:none;color:#294c50;cursor:pointer;border-radius:6px;padding:7px 12px;font:600 14px system-ui}.languages [aria-pressed=true]{background:white;color:#006554;box-shadow:0 1px 3px #113d3820}header small{margin-right:auto}html:lang(zh-CN) h1,html:lang(zh-CN) h2{letter-spacing:0}html:lang(zh-CN) small{font-family:system-ui,sans-serif}
 </style>
-<header><strong>TurnJolt</strong><small>OPENAI CHAT / LOCAL REPLAY</small></header>
-<div class="title"><h1>Can partial replies slip through?</h1><code class="cmd">npm run demo</code></div>
-<p>The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.</p>
-<section><div>Executions<b>18</b></div><div>Passed<b>12</b></div><div class="alert">Seeded failures<b>6</b></div><div>Emitted / planned<b>12 / 12</b></div><div>Other verdicts<b>0</b></div></section>
-<h2>Before and after the fix</h2>
-<p>Each fault should leave zero saved results. Select a verdict to see the replay and assertion.</p>
-<div class="grid"><table><thead><tr><th>Fault</th><th>Step</th><th>First run · server event</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td><code>stream.disconnect</code></td><td>tokens</td><td>#1 · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</td><td><a href="#case-0" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-6" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>tool.invalidArguments</code></td><td>choose</td><td>#1 · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</td><td><a href="#case-1" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-11" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>tool.unknownName</code></td><td>choose</td><td>#1 · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</td><td><a href="#case-2" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-12" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>http.unavailable</code></td><td>answer</td><td>#1 · HTTP 503 bytes=37 hash=10786df8963746fc</td><td><a href="#case-3" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-14" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>response.timeout</code></td><td>answer</td><td>#1 · withheld 258ms, peer closed=true</td><td><a href="#case-4" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-15" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>http.rateLimit</code></td><td>answer</td><td>#1 · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</td><td><a href="#case-5" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-16" class="PASS">PASS · 0 saved</a></td></tr></tbody></table></div>
-<nav><h2>Execution details</h2><select aria-label="Verdict"><option value="">All verdicts</option><option value="PASS">PASS (12)</option><option value="FAIL">FAIL (6)</option><option value="NOT_TRIGGERED">NOT_TRIGGERED (0)</option><option value="REPLAY_MISMATCH">REPLAY_MISMATCH (0)</option><option value="INCONCLUSIVE">INCONCLUSIVE (0)</option><option value="ERROR">ERROR (0)</option><option value="UNSUPPORTED">UNSUPPORTED (0)</option><option value="SKIPPED">SKIPPED (0)</option></select>
-<input aria-label="Filter" type="search" placeholder="Find a test, step or case ID"><span id="count" aria-live="polite"></span></nav><p id="empty" hidden>No executions match these filters.</p>
+<header><strong>TurnJolt</strong><small><span data-label="OPENAI CHAT / LOCAL REPLAY">OPENAI CHAT / LOCAL REPLAY</span></small><div class="languages" role="group" aria-label="Language / 语言"><button lang="en" data-locale="en" aria-pressed="true">English</button><button lang="zh-CN" data-locale="zh-CN" aria-pressed="false">简体中文</button></div></header>
+<div class="title"><h1><span data-label="Can partial replies slip through?">Can partial replies slip through?</span></h1><code class="cmd">npm run demo</code></div>
+<p><span data-label="The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.">The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.</span></p>
+<section><div><span data-label="Executions">Executions</span><b>18</b></div><div><span data-label="Passed">Passed</span><b>12</b></div><div class="alert"><span data-label="Seeded failures">Seeded failures</span><b>6</b></div><div><span data-label="Emitted / planned">Emitted / planned</span><b>12 / 12</b></div><div><span data-label="Other verdicts">Other verdicts</span><b>0</b></div></section>
+<h2><span data-label="Before and after the fix">Before and after the fix</span></h2>
+<p><span data-label="Each fault should leave zero saved results. Select a verdict to see the replay and assertion.">Each fault should leave zero saved results. Select a verdict to see the replay and assertion.</span></p>
+<div class="grid"><table><thead><tr><th><span data-label="Fault">Fault</span></th><th><span data-label="Step">Step</span></th><th><span data-label="First run · server event">First run · server event</span></th><th><span data-label="Before">Before</span></th><th><span data-label="After">After</span></th></tr></thead><tbody><tr><td><code>stream.disconnect</code></td><td>tokens</td><td>#1 · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</td><td><a href="#case-0" class="FAIL">FAIL · 1 <span data-label="saved">saved</span></a></td><td><a href="#case-6" class="PASS">PASS · 0 <span data-label="saved">saved</span></a></td></tr><tr><td><code>tool.invalidArguments</code></td><td>choose</td><td>#1 · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</td><td><a href="#case-1" class="FAIL">FAIL · 1 <span data-label="saved">saved</span></a></td><td><a href="#case-11" class="PASS">PASS · 0 <span data-label="saved">saved</span></a></td></tr><tr><td><code>tool.unknownName</code></td><td>choose</td><td>#1 · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</td><td><a href="#case-2" class="FAIL">FAIL · 1 <span data-label="saved">saved</span></a></td><td><a href="#case-12" class="PASS">PASS · 0 <span data-label="saved">saved</span></a></td></tr><tr><td><code>http.unavailable</code></td><td>answer</td><td>#1 · HTTP 503 bytes=37 hash=10786df8963746fc</td><td><a href="#case-3" class="FAIL">FAIL · 1 <span data-label="saved">saved</span></a></td><td><a href="#case-14" class="PASS">PASS · 0 <span data-label="saved">saved</span></a></td></tr><tr><td><code>response.timeout</code></td><td>answer</td><td>#1 · withheld 258ms, peer closed=true</td><td><a href="#case-4" class="FAIL">FAIL · 1 <span data-label="saved">saved</span></a></td><td><a href="#case-15" class="PASS">PASS · 0 <span data-label="saved">saved</span></a></td></tr><tr><td><code>http.rateLimit</code></td><td>answer</td><td>#1 · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</td><td><a href="#case-5" class="FAIL">FAIL · 1 <span data-label="saved">saved</span></a></td><td><a href="#case-16" class="PASS">PASS · 0 <span data-label="saved">saved</span></a></td></tr></tbody></table></div>
+<nav><h2><span data-label="Execution details">Execution details</span></h2><select aria-label="Verdict"><option value="" data-label="All verdicts">All verdicts</option><option value="PASS">PASS (12)</option><option value="FAIL">FAIL (6)</option><option value="NOT_TRIGGERED">NOT_TRIGGERED (0)</option><option value="REPLAY_MISMATCH">REPLAY_MISMATCH (0)</option><option value="INCONCLUSIVE">INCONCLUSIVE (0)</option><option value="ERROR">ERROR (0)</option><option value="UNSUPPORTED">UNSUPPORTED (0)</option><option value="SKIPPED">SKIPPED (0)</option></select>
+<input aria-label="Filter" type="search" placeholder="Find a test, step or case ID"><span id="count" aria-live="polite"></span></nav><p id="empty" hidden><span data-label="No executions match these filters.">No executions match these filters.</span></p>
 <details id="case-0" open data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / stream  · stream.disconnect</span><small>FT05 / tokens</small><small>25 ms</small></summary>
-<article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">tokens</span></div></div>
+<article><span class="hint" lang="zh-CN"> 业务断言失败或回调抛出异常</span><div class="compare">
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">tokens</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">tokens</span></div></div>
     </div>
     <div class="proof sent"><b>stream.disconnect @ tokens</b>
-    <br><code>Emitted · Request #1 · +19 ms · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +19 ms · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
-    <p>Assertions · failed AssertionError · <a href="#case-0">Link to execution</a></p>
-    <small>Case 6339f6ca965b0418ce6cec75a514bafde144a20495e95a3969ad2fed6f818017<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · failed AssertionError · <a href="#case-0"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 6339f6ca965b0418ce6cec75a514bafde144a20495e95a3969ad2fed6f818017<br><span data-label="Fixture">Fixture</span> 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; tokens <small>stream.disconnect</small></li><li class=""><code>+9 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+12 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+12 ms</code> #1 · fault.armed &nbsp; tokens <small></small></li><li class=""><code>+18 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class="signal"><code>+19 ms</code> #1 · fault.emitted &nbsp; tokens <small>events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</small></li><li class=""><code>+19 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+22 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+25 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+25 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-1"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / agent  · tool.invalidArguments</span><small>FT07 / choose</small><small>11 ms</small></summary>
-<article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+<article><span class="hint" lang="zh-CN"> 业务断言失败或回调抛出异常</span><div class="compare">
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">choose</span></div></div>
     </div>
     <div class="proof sent"><b>tool.invalidArguments @ choose</b>
-    <br><code>Emitted · Request #1 · +10 ms · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +10 ms · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
-    <p>Assertions · failed AssertionError · <a href="#case-1">Link to execution</a></p>
-    <small>Case 81553d552c0ddaec1a87b902fd044e5971b144831450f8b1adb0272755d8bf98<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · failed AssertionError · <a href="#case-1"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 81553d552c0ddaec1a87b902fd044e5971b144831450f8b1adb0272755d8bf98<br><span data-label="Fixture">Fixture</span> d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; choose <small>tool.invalidArguments</small></li><li class=""><code>+7 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+7 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+7 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+9 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+10 ms</code> #1 · fault.emitted &nbsp; choose <small>invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+11 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-2"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / agent  · tool.unknownName</span><small>FT08 / choose</small><small>11 ms</small></summary>
-<article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+<article><span class="hint" lang="zh-CN"> 业务断言失败或回调抛出异常</span><div class="compare">
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">choose</span></div></div>
     </div>
     <div class="proof sent"><b>tool.unknownName @ choose</b>
-    <br><code>Emitted · Request #1 · +8 ms · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +8 ms · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
-    <p>Assertions · failed AssertionError · <a href="#case-2">Link to execution</a></p>
-    <small>Case cec099835d43cedc23b49908a606ccf2d31721b6d6f7adacab8291016d785474<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · failed AssertionError · <a href="#case-2"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> cec099835d43cedc23b49908a606ccf2d31721b6d6f7adacab8291016d785474<br><span data-label="Fixture">Fixture</span> d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; choose <small>tool.unknownName</small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; choose <small>unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+10 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-3"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / chat  · http.unavailable</span><small>FT02 / answer</small><small>10 ms</small></summary>
-<article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+<article><span class="hint" lang="zh-CN"> 业务断言失败或回调抛出异常</span><div class="compare">
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">answer</span></div></div>
     </div>
     <div class="proof sent"><b>http.unavailable @ answer</b>
-    <br><code>Emitted · Request #1 · +8 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +8 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
-    <p>Assertions · failed AssertionError · <a href="#case-3">Link to execution</a></p>
-    <small>Case 223c8c9f7e6e15d244eeeeee96b482aff68eb4cd9d291da69296315e6d28a5ef<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · failed AssertionError · <a href="#case-3"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 223c8c9f7e6e15d244eeeeee96b482aff68eb4cd9d291da69296315e6d28a5ef<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>http.unavailable</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 503 bytes=37 hash=10786df8963746fc</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; answer <small>503</small></li><li class=""><code>+9 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+10 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+10 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-4"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / chat  · response.timeout</span><small>FT03 / answer</small><small>264 ms</small></summary>
-<article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+<article><span class="hint" lang="zh-CN"> 业务断言失败或回调抛出异常</span><div class="compare">
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">answer</span></div></div>
     </div>
     <div class="proof sent"><b>response.timeout @ answer</b>
-    <br><code>Emitted · Request #1 · +263 ms · withheld 258ms, peer closed=true</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +263 ms · withheld 258ms, peer closed=true</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
-    <p>Assertions · failed AssertionError · <a href="#case-4">Link to execution</a></p>
-    <small>Case 92ff91f5aa958bbb78d10d4b08a1fd25207da2b107d0bf643ee6c67778ee1805<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · failed AssertionError · <a href="#case-4"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 92ff91f5aa958bbb78d10d4b08a1fd25207da2b107d0bf643ee6c67778ee1805<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>response.timeout</small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+262 ms</code> client.observed &nbsp;  <small>commits</small></li><li class="signal"><code>+263 ms</code> #1 · fault.emitted &nbsp; answer <small>withheld 258ms, peer closed=true</small></li><li class=""><code>+263 ms</code> #1 · response.aborted &nbsp; answer <small></small></li><li class=""><code>+264 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+264 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-5"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / chat  · http.rateLimit</span><small>FT01 / answer</small><small>11 ms</small></summary>
-<article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+<article><span class="hint" lang="zh-CN"> 业务断言失败或回调抛出异常</span><div class="compare">
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">answer</span></div></div>
     </div>
     <div class="proof sent"><b>http.rateLimit @ answer</b>
-    <br><code>Emitted · Request #1 · +8 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +8 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
-    <p>Assertions · failed AssertionError · <a href="#case-5">Link to execution</a></p>
-    <small>Case dbfdc3ae7aa0873e58e9bc51e16efaf13d7d1daec9493d38029efcf3e4be0d94<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · failed AssertionError · <a href="#case-5"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> dbfdc3ae7aa0873e58e9bc51e16efaf13d7d1daec9493d38029efcf3e4be0d94<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>http.rateLimit</small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 429 bytes=37 hash=117a3d694b0fb2bd</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; answer <small>429</small></li><li class=""><code>+10 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-6"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / stream  · stream.disconnect</span><small>FT05 / tokens</small><small>8 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">tokens</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">tokens</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">tokens</span></div></div>
     </div>
     <div class="proof sent"><b>stream.disconnect @ tokens</b>
-    <br><code>Emitted · Request #1 · +6 ms · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +6 ms · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-6">Link to execution</a></p>
-    <small>Case 6339f6ca965b0418ce6cec75a514bafde144a20495e95a3969ad2fed6f818017<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-6"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 6339f6ca965b0418ce6cec75a514bafde144a20495e95a3969ad2fed6f818017<br><span data-label="Fixture">Fixture</span> 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; tokens <small>stream.disconnect</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; tokens <small></small></li><li class=""><code>+6 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class="signal"><code>+6 ms</code> #1 · fault.emitted &nbsp; tokens <small>events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</small></li><li class=""><code>+6 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+7 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+8 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+8 ms</code> session.closed &nbsp;  <small></small></li></ol>
-<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-7"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / agent </span><small>BASE / normal</small><small>18 ms</small></summary>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-7"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / agent </span><small>BASE / <span data-label="normal">normal</span></small><small>18 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
-    <div><small>Matched requests</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
     </div>
     
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-7">Link to execution</a></p>
-    <small>Case 4ada10d6ae2aea1ac08d6bef5efdd8ec84be76f18f6170d5549dd0826ce3a864<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-7"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 4ada10d6ae2aea1ac08d6bef5efdd8ec84be76f18f6170d5549dd0826ce3a864<br><span data-label="Fixture">Fixture</span> d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+7 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+7 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+11 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class=""><code>+11 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+14 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+14 ms</code> #2 · match.success &nbsp; finish <small></small></li><li class=""><code>+16 ms</code> #2 · engine.completed &nbsp; finish <small>journal=2 baseline=cff40c97429bb210</small></li><li class=""><code>+16 ms</code> #2 · response.completed &nbsp; finish <small>200</small></li><li class=""><code>+17 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+18 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+18 ms</code> session.closed &nbsp;  <small></small></li></ol>
-<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-8"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / chat </span><small>BASE / normal</small><small>13 ms</small></summary>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-8"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / chat </span><small>BASE / <span data-label="normal">normal</span></small><small>13 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step ">answer</span></div></div>
     </div>
     
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-8">Link to execution</a></p>
-    <small>Case 04923319df1fecc9cfb26ae4858e365e761a57f741b4b4c53300e99cfe0b2939<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-8"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 04923319df1fecc9cfb26ae4858e365e761a57f741b4b4c53300e99cfe0b2939<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+10 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; answer <small>200</small></li><li class=""><code>+12 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+13 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+13 ms</code> session.closed &nbsp;  <small></small></li></ol>
-<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-9"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / stream </span><small>BASE / normal</small><small>54 ms</small></summary>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-9"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / stream </span><small>BASE / <span data-label="normal">normal</span></small><small>54 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
-    <div><small>Matched requests</small><div><span class="step ">tokens</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">tokens</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step ">tokens</span></div></div>
     </div>
     
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-9">Link to execution</a></p>
-    <small>Case 19ac2b5e506c2137392b9fa9462565bc83af068b748f75dff791b99867afe484<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-9"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 19ac2b5e506c2137392b9fa9462565bc83af068b748f75dff791b99867afe484<br><span data-label="Fixture">Fixture</span> 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+11 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+25 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+26 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+41 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class=""><code>+42 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+52 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+54 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+54 ms</code> session.closed &nbsp;  <small></small></li></ol>
-<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-10"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent </span><small>BASE / normal</small><small>19 ms</small></summary>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-10"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent </span><small>BASE / <span data-label="normal">normal</span></small><small>19 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
-    <div><small>Matched requests</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
     </div>
     
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-10">Link to execution</a></p>
-    <small>Case 4ada10d6ae2aea1ac08d6bef5efdd8ec84be76f18f6170d5549dd0826ce3a864<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-10"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 4ada10d6ae2aea1ac08d6bef5efdd8ec84be76f18f6170d5549dd0826ce3a864<br><span data-label="Fixture">Fixture</span> d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+10 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+14 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+14 ms</code> #2 · match.success &nbsp; finish <small></small></li><li class=""><code>+17 ms</code> #2 · engine.completed &nbsp; finish <small>journal=2 baseline=cff40c97429bb210</small></li><li class=""><code>+17 ms</code> #2 · response.completed &nbsp; finish <small>200</small></li><li class=""><code>+18 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+19 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+19 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-11"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent  · tool.invalidArguments</span><small>FT07 / choose</small><small>9 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">choose</span></div></div>
     </div>
     <div class="proof sent"><b>tool.invalidArguments @ choose</b>
-    <br><code>Emitted · Request #1 · +7 ms · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +7 ms · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-11">Link to execution</a></p>
-    <small>Case 81553d552c0ddaec1a87b902fd044e5971b144831450f8b1adb0272755d8bf98<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-11"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 81553d552c0ddaec1a87b902fd044e5971b144831450f8b1adb0272755d8bf98<br><span data-label="Fixture">Fixture</span> d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; choose <small>tool.invalidArguments</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+7 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+7 ms</code> #1 · fault.emitted &nbsp; choose <small>invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</small></li><li class=""><code>+7 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+9 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+9 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+9 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-12"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent  · tool.unknownName</span><small>FT08 / choose</small><small>12 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">choose</span></div></div>
     </div>
     <div class="proof sent"><b>tool.unknownName @ choose</b>
-    <br><code>Emitted · Request #1 · +10 ms · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +10 ms · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-12">Link to execution</a></p>
-    <small>Case cec099835d43cedc23b49908a606ccf2d31721b6d6f7adacab8291016d785474<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-12"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> cec099835d43cedc23b49908a606ccf2d31721b6d6f7adacab8291016d785474<br><span data-label="Fixture">Fixture</span> d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; choose <small>tool.unknownName</small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+7 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+7 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+9 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+10 ms</code> #1 · fault.emitted &nbsp; choose <small>unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+11 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+12 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+12 ms</code> session.closed &nbsp;  <small></small></li></ol>
-<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-13"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat </span><small>BASE / normal</small><small>8 ms</small></summary>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-13"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat </span><small>BASE / <span data-label="normal">normal</span></small><small>8 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step ">answer</span></div></div>
     </div>
     
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-13">Link to execution</a></p>
-    <small>Case 04923319df1fecc9cfb26ae4858e365e761a57f741b4b4c53300e99cfe0b2939<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-13"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 04923319df1fecc9cfb26ae4858e365e761a57f741b4b4c53300e99cfe0b2939<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+6 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class=""><code>+7 ms</code> #1 · response.completed &nbsp; answer <small>200</small></li><li class=""><code>+7 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+8 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+8 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-14"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat  · http.unavailable</span><small>FT02 / answer</small><small>7 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">answer</span></div></div>
     </div>
     <div class="proof sent"><b>http.unavailable @ answer</b>
-    <br><code>Emitted · Request #1 · +6 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +6 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-14">Link to execution</a></p>
-    <small>Case 223c8c9f7e6e15d244eeeeee96b482aff68eb4cd9d291da69296315e6d28a5ef<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-14"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 223c8c9f7e6e15d244eeeeee96b482aff68eb4cd9d291da69296315e6d28a5ef<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; answer <small>http.unavailable</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+6 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+6 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 503 bytes=37 hash=10786df8963746fc</small></li><li class=""><code>+6 ms</code> #1 · response.completed &nbsp; answer <small>503</small></li><li class=""><code>+7 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+7 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+7 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-15"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat  · response.timeout</span><small>FT03 / answer</small><small>262 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">answer</span></div></div>
     </div>
     <div class="proof sent"><b>response.timeout @ answer</b>
-    <br><code>Emitted · Request #1 · +261 ms · withheld 256ms, peer closed=true</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +261 ms · withheld 256ms, peer closed=true</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-15">Link to execution</a></p>
-    <small>Case 92ff91f5aa958bbb78d10d4b08a1fd25207da2b107d0bf643ee6c67778ee1805<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-15"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 92ff91f5aa958bbb78d10d4b08a1fd25207da2b107d0bf643ee6c67778ee1805<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>response.timeout</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+260 ms</code> client.observed &nbsp;  <small>commits</small></li><li class="signal"><code>+261 ms</code> #1 · fault.emitted &nbsp; answer <small>withheld 256ms, peer closed=true</small></li><li class=""><code>+261 ms</code> #1 · response.aborted &nbsp; answer <small></small></li><li class=""><code>+262 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+262 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-16"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat  · http.rateLimit</span><small>FT01 / answer</small><small>9 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
-    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">answer</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step target">answer</span></div></div>
     </div>
     <div class="proof sent"><b>http.rateLimit @ answer</b>
-    <br><code>Emitted · Request #1 · +8 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
+    <br><code><span data-label="Emitted · Request">Emitted · Request</span> #1 · +8 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-16">Link to execution</a></p>
-    <small>Case dbfdc3ae7aa0873e58e9bc51e16efaf13d7d1daec9493d38029efcf3e4be0d94<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-16"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> dbfdc3ae7aa0873e58e9bc51e16efaf13d7d1daec9493d38029efcf3e4be0d94<br><span data-label="Fixture">Fixture</span> 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; answer <small>http.rateLimit</small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+6 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 429 bytes=37 hash=117a3d694b0fb2bd</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; answer <small>429</small></li><li class=""><code>+9 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+9 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+9 ms</code> session.closed &nbsp;  <small></small></li></ol>
-<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-17"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / stream </span><small>BASE / normal</small><small>11 ms</small></summary>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-17"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / stream </span><small>BASE / <span data-label="normal">normal</span></small><small>11 ms</small></summary>
 <article><div class="compare">
-    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
-    <div><small>Matched requests</small><div><span class="step ">tokens</span></div></div>
+    <div><small><span data-label="Normal replay">Normal replay</span></small><div><span class="step ">tokens</span></div></div>
+    <div><small><span data-label="Matched requests">Matched requests</span></small><div><span class="step ">tokens</span></div></div>
     </div>
     
     
-    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <table><thead><tr><th><span data-label="Observation">Observation</span></th><th><span data-label="Expected">Expected</span></th><th><span data-label="Actual">Actual</span></th></tr></thead>
     <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
-    <p>Assertions · passed  · <a href="#case-17">Link to execution</a></p>
-    <small>Case 19ac2b5e506c2137392b9fa9462565bc83af068b748f75dff791b99867afe484<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+    <p><span data-label="Assertions">Assertions</span> · passed  · <a href="#case-17"><span data-label="Link to execution">Link to execution</span></a></p>
+    <small><span data-label="Case">Case</span> 19ac2b5e506c2137392b9fa9462565bc83af068b748f75dff791b99867afe484<br><span data-label="Fixture">Fixture</span> 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
 <ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+9 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class=""><code>+9 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+10 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
 <small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details>
-<footer>Reproduce with <code>npm run demo</code>
-<p>Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.</p></footer>
+<footer><span data-label="Reproduce with">Reproduce with</span> <code>npm run demo</code>
+<p><span data-label="Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.">Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.</span></p></footer>
 <script>
 const select=document.querySelector('select'),search=document.querySelector('input');
 function filter(){
@@ -288,12 +289,26 @@ function filter(){
    if(!d.hidden)n++;
  }
  document.getElementById('empty').hidden=n!==0;
- document.getElementById('count').textContent=n+' shown';
+ shown=n; showCount();
 }
 function locate(){
  if(!/^#case-[0-9]+$/.test(location.hash))return;
  const d=document.getElementById(location.hash.slice(1));
  if(d){search.value=select.value='';filter();d.open=true;d.scrollIntoView()}
 }
-select.onchange=search.oninput=filter;filter();locate();window.addEventListener('hashchange',locate)
+let shown=0;
+const zh={"Normal replay":"正常回放","Fixture plan":"预设轨迹","Matched requests":"已匹配请求","Emitted · Request":"已发出 · 请求","No emission recorded":"未记录发送事件","Replay divergence":"回放分歧","Observation":"观测项","Expected":"预期值","Actual":"实际值","Assertions":"断言结果","Link to execution":"本次执行链接","Case":"用例","Fixture":"样本","Missing":"缺少记录","saved":"次写入","No event":"无事件","OPENAI CHAT / LOCAL REPLAY":"OPENAI CHAT / 本地回放","Can partial replies slip through?":"应用会误存未完成的回复吗？","Replay results":"回放结果","The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.":"缺陷版会保存未完成的回复或接受无效的工具调用。修复后再执行相同的检查。","Inspect matched steps, server events and application assertions for each saved execution.":"查看每次执行的匹配步骤、服务端事件和应用断言。","Executions":"执行次数","Passed":"通过","Seeded failures":"预置缺陷检出","Failed":"失败","Emitted / planned":"已发送 / 计划","Other verdicts":"其他裁决","Before and after the fix":"修复前后对照","Each fault should leave zero saved results. Select a verdict to see the replay and assertion.":"每次故障后都不应写入结果。点击裁决，查看回放与断言。","Fault":"故障","Step":"步骤","First run · server event":"首次执行 · 服务端事件","Before":"修复前","After":"修复后","baselines":"次正常对照","of":"/","fault types emitted":"类故障已发出","replay divergences":"次回放分歧","Execution details":"执行详情","All verdicts":"全部裁决","No executions match these filters.":"没有匹配当前筛选条件的记录。","Reproduce with":"复现命令","Rebuild with":"重建报告","Rerun the originating Vitest file to replay.":"重新运行对应的 Vitest 文件即可复现。","Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.":"服务端发出故障不能证明客户端已处理。断言由测试提供，统计仅涵盖已保存的记录。","end of trace":"轨迹末尾","normal":"正常","TurnJolt · Replay report":"TurnJolt · 回放报告","Verdict":"裁决","Filter":"筛选","Find a test, step or case ID":"搜索测试、步骤或用例 ID","shown":"条记录"};
+const translate=key=>document.documentElement.lang==='zh-CN'?zh[key]:key;
+function showCount(){document.getElementById('count').textContent=shown+' '+translate('shown')}
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ for(const node of document.querySelectorAll('[data-label]')) node.textContent=translate(node.dataset.label);
+ select.setAttribute('aria-label',translate('Verdict'));
+ search.setAttribute('aria-label',translate('Filter'));
+ search.placeholder=translate('Find a test, step or case ID');
+ for(const button of document.querySelectorAll('[data-locale]'))button.setAttribute('aria-pressed',String(button.dataset.locale===lang));
+ showCount();
+}
+for(const button of document.querySelectorAll('[data-locale]'))button.onclick=()=>setLanguage(button.dataset.locale);
+select.onchange=search.oninput=filter;setLanguage(document.documentElement.lang);filter();locate();window.addEventListener('hashchange',locate)
 </script></html>
