@@ -41,7 +41,9 @@ for (const kind of kinds) {
       if (kind === 'agent.repeatLoop') await (await post(lab, fixture.steps[0].matcher)).json()
       if (kind === 'response.timeout' || kind === 'connection.reset') {
         await expect(
-          client(lab.baseURL, 200).chat.completions.create({
+          // The client clock starts before the gateway arms the fault. Give transit
+          // 75 ms while still requiring 200 ms withheld and an actual client timeout.
+          client(lab.baseURL, kind === 'response.timeout' ? 275 : 200).chat.completions.create({
             model: 'local',
             messages: [{ role: 'user', content: 'hello' }],
           }),
@@ -75,6 +77,12 @@ for (const kind of kinds) {
       lab.markAssertionsPassed()
     })
     expect(r.evidenceRefs).toHaveLength(1)
+    if (kind === 'response.timeout') {
+      const event = r.events[r.evidenceRefs[0] - 1]
+      expect(event.type).toBe('fault.emitted')
+      const held = /^withheld (\d+)ms, peer closed=true$/.exec(event.detail ?? '')
+      expect(Number(held?.[1])).toBeGreaterThanOrEqual(200)
+    }
   })
   test(kind + ' missed', async () => {
     await expect(
