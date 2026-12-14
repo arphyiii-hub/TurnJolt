@@ -1,0 +1,39 @@
+{
+  "name": "turnjolt",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.check.json",
+    "test": "tsc && vitest run tests --pool=threads --no-file-parallelism --reporter=verbose && vitest run examples --pool=threads --no-file-parallelism --reporter=verbose",
+    "demo": "tsc && node dist/cli.js demo",
+    "report": "node dist/cli.js report",
+    "bench": "vitest run --pool=threads benchmarks/aimock.test.ts --reporter=verbose && vitest run --pool=threads benchmarks/mock.test.ts --reporter=verbose && vitest run --pool=threads benchmarks/http.test.ts --reporter=verbose && vitest run --pool=threads benchmarks/compare.test.ts --reporter=verbose && vitest run --pool=threads benchmarks/diagnostics.test.ts --reporter=verbose"
+  },
+  "dependencies": {
+    "@copilotkit/aimock": "1.59.0",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "openai": "7.74.0",
+    "mock-llm": "0.2.3",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "@types/node": "24.10.1"
+  }
+}

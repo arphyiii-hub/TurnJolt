@@ -1,0 +1,213 @@
+{
+  "command": "npm run bench",
+  "node": "v24.15.0",
+  "platform": "win32",
+  "firstAuthorMinutes": null,
+  "costs": {
+    "aimock": {
+      "initial": 10,
+      "driver": 43,
+      "additionalLinesOutsideDriver": 0,
+      "fixtureDefinitionsIncluded": 0,
+      "total": 43,
+      "marginal503": 2,
+      "diagnosticBlock": 20
+    },
+    "mock": {
+      "initial": 10,
+      "driver": 31,
+      "additionalLinesOutsideDriver": 0,
+      "fixtureDefinitionsIncluded": 0,
+      "total": 31,
+      "marginal503": 2,
+      "diagnosticBlock": 16
+    },
+    "http": {
+      "initial": 20,
+      "driver": 42,
+      "additionalLinesOutsideDriver": 0,
+      "fixtureDefinitionsIncluded": 0,
+      "total": 42,
+      "marginal503": 2,
+      "diagnosticBlock": 31
+    },
+    "turnjolt": {
+      "initial": 7,
+      "driver": 23,
+      "additionalLinesOutsideDriver": 0,
+      "fixtureDefinitionsIncluded": 3,
+      "total": 23,
+      "marginal503": 0,
+      "diagnosticBlock": 17
+    },
+    "legacy": {
+      "initial": 14,
+      "driver": 16,
+      "additionalLinesOutsideDriver": 29,
+      "fixtureDefinitionsIncluded": 20,
+      "total": 45,
+      "marginal503": 0,
+      "diagnosticBlock": null
+    }
+  },
+  "reductionVsBest": 0.25806451612903225,
+  "reductionVsLegacy": 0.48888888888888893,
+  "runs": [
+    {
+      "file": "aimock-5de7d32a-9703-4b2c-a7f8-94a573945a9d.ndjson",
+      "name": "aimock",
+      "total": 180,
+      "complete": true,
+      "valid": 180,
+      "observations": 120,
+      "baseline": 60,
+      "detected": 60,
+      "falsePositive": 0,
+      "traceVariants": 18,
+      "totalMs": 6357.35
+    },
+    {
+      "file": "aimock-ba0ca680-37af-4bf2-9b59-bfc6178729d3.ndjson",
+      "name": "aimock",
+      "total": 180,
+      "complete": true,
+      "valid": 180,
+      "observations": 120,
+      "baseline": 60,
+      "detected": 60,
+      "falsePositive": 0,
+      "traceVariants": 18,
+      "totalMs": 6537.94
+    },
+    {
+      "file": "diagnostics-02ea5521-0418-4ed8-b025-c1dc80a7233f.ndjson",
+      "name": "aimock",
+      "total": 40,
+      "valid": 40,
+      "match": 10,
+      "noRequest": 10,
+      "wrongModel": 10,
+      "wrongHistory": 10,
+      "misses": 20,
+      "withField": 0,
+      "source": "helper"
+    },
+    {
+      "file": "diagnostics-02ea5521-0418-4ed8-b025-c1dc80a7233f.ndjson",
+      "name": "mock",
+      "total": 40,
+      "valid": 40,
+      "match": 10,
+      "noRequest": 10,
+      "wrongModel": 10,
+      "wrongHistory": 10,
+      "misses": 20,
+      "withField": 0,
+      "source": "helper"
+    },
+    {
+      "file": "diagnostics-02ea5521-0418-4ed8-b025-c1dc80a7233f.ndjson",
+      "name": "http",
+      "total": 40,
+      "valid": 40,
+      "match": 10,
+      "noRequest": 10,
+      "wrongModel": 10,
+      "wrongHistory": 10,
+      "misses": 20,
+      "withField": 0,
+      "source": "helper"
+    },
+    {
+      "file": "diagnostics-02ea5521-0418-4ed8-b025-c1dc80a7233f.ndjson",
+      "name": "turnjolt",
+      "total": 40,
+      "valid": 40,
+      "match": 10,
+      "noRequest": 10,
+      "wrongModel": 10,
+      "wrongHistory": 10,
+      "misses": 20,
+      "withField": 20,
+      "source": "SDK"
+    },
+    {
+      "file": "turnjolt-ac17f375-60c2-4cf2-a2ca-f4ef3cd2922b.ndjson",
+      "name": "turnjolt",
+      "total": 180,
+      "complete": true,
+      "valid": 180,
+      "observations": 120,
+      "baseline": 60,
+      "detected": 60,
+      "falsePositive": 0,
+      "traceVariants": 18,
+      "totalMs": 7663.64
+    },
+    {
+      "file": "http-21de3ca7-1475-45c8-ab45-bebe27c5a5da.ndjson",
+      "name": "http",
+      "total": 1,
+      "complete": false,
+      "valid": 1,
+      "observations": 0,
+      "baseline": 1,
+      "detected": 0,
+      "falsePositive": 0,
+      "traceVariants": 1,
+      "totalMs": 47.81
+    },
+    {
+      "file": "http-266e5efe-6656-475d-86e7-8e8e9f4ec039.ndjson",
+      "name": "http",
+      "total": 14,
+      "complete": false,
+      "valid": 14,
+      "observations": 0,
+      "baseline": 14,
+      "detected": 0,
+      "falsePositive": 0,
+      "traceVariants": 2,
+      "totalMs": 97.36
+    },
+    {
+      "file": "http-f88ac74c-9603-48de-ade1-e4496c6e1142.ndjson",
+      "name": "http",
+      "total": 180,
+      "complete": true,
+      "valid": 180,
+      "observations": 120,
+      "baseline": 60,
+      "detected": 60,
+      "falsePositive": 0,
+      "traceVariants": 18,
+      "totalMs": 5948.66
+    },
+    {
+      "file": "mock-4755ea6a-19b8-4d13-91fa-9fdca518d4c3.ndjson",
+      "name": "mock",
+      "total": 180,
+      "complete": true,
+      "valid": 180,
+      "observations": 120,
+      "baseline": 60,
+      "detected": 60,
+      "falsePositive": 0,
+      "traceVariants": 18,
+      "totalMs": 6069.07
+    },
+    {
+      "file": "mock-fee7ad39-6d84-4cd7-94aa-ed741489d1bf.ndjson",
+      "name": "mock",
+      "total": 180,
+      "complete": true,
+      "valid": 180,
+      "observations": 120,
+      "baseline": 60,
+      "detected": 60,
+      "falsePositive": 0,
+      "traceVariants": 18,
+      "totalMs": 6025.39
+    }
+  ]
+}

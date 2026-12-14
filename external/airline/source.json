@@ -1,0 +1,47 @@
+[
+  {
+    "path": "examples/airline/configs/agents.py",
+    "sha": "592bd86f544e35a8f7b79c31621d554b4bb243dc",
+    "size": 3305
+  },
+  {
+    "path": "examples/airline/configs/tools.py",
+    "sha": "02ba0a7f0e3f4bc8bda47c0d5347ca2aa1562035",
+    "size": 586
+  },
+  {
+    "path": "examples/airline/data/routines/baggage/policies.py",
+    "sha": "4cf81838618d150731b2ab1405f99522f8c7cb0a",
+    "size": 1709
+  },
+  {
+    "path": "examples/airline/data/routines/flight_modification/policies.py",
+    "sha": "9e170a6daead28263a6fa782d9d9ce263efb44bf",
+    "size": 2802
+  },
+  {
+    "path": "examples/airline/data/routines/prompts.py",
+    "sha": "910b0f1d1b4aa48474c9fec6fbfe9f7bed7bb24c",
+    "size": 1775
+  },
+  {
+    "path": "swarm/__init__.py",
+    "sha": "a47b62100f25e59653fd41db8563ea54e2781013",
+    "size": 101
+  },
+  {
+    "path": "swarm/core.py",
+    "sha": "65dedf1a021f8f23152b5a0c67d9b82509175e50",
+    "size": 10219
+  },
+  {
+    "path": "swarm/types.py",
+    "sha": "0099abbd122717151d76a53bf4f8b4f446407ed6",
+    "size": 1102
+  },
+  {
+    "path": "swarm/util.py",
+    "sha": "520c8da2daaec40bee726004b0e07ec3521d9f53",
+    "size": 2469
+  }
+]

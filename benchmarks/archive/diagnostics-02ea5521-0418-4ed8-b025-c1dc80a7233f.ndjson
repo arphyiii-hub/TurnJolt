@@ -1,0 +1,160 @@
+{"name":"aimock","mode":"match","i":0,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":1,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":2,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":3,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":4,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":5,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":6,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":7,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":8,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"match","i":9,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":0,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":1,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":2,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":3,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":4,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":5,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":6,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":7,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":8,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"no-request","i":9,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":0,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":1,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":2,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":3,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":4,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":5,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":6,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":7,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":8,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-model","i":9,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":0,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":1,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":2,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":3,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":4,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":5,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":6,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":7,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":8,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"aimock","mode":"wrong-history","i":9,"status":503,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":0,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":1,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":2,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":3,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":4,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":5,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":6,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":7,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":8,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"match","i":9,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":0,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":1,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":2,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":3,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":4,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":5,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":6,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":7,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":8,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"no-request","i":9,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":0,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":1,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":2,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":3,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":4,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":5,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":6,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":7,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":8,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-model","i":9,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":0,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":1,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":2,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":3,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":4,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":5,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":6,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":7,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":8,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"mock","mode":"wrong-history","i":9,"status":400,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"match","i":0,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":1,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":2,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":3,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":4,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":5,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":6,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":7,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":8,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"match","i":9,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":0,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":1,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":2,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":3,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":4,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":5,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":6,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":7,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":8,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"no-request","i":9,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":0,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":1,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":2,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":3,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":4,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":5,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":6,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":7,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":8,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-model","i":9,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":0,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":1,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":2,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":3,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":4,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":5,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":6,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":7,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":8,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"http","mode":"wrong-history","i":9,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"verdict":"REPLAY_MISMATCH","source":"helper","valid":true}
+{"name":"turnjolt","mode":"match","i":0,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":1,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":2,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":3,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":4,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":5,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":6,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":7,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":8,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"match","i":9,"status":429,"requests":1,"matched":1,"miss":false,"emitted":true,"verdict":"PASS","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":0,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":1,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":2,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":3,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":4,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":5,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":6,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":7,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":8,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"no-request","i":9,"status":0,"requests":0,"matched":0,"miss":false,"emitted":false,"verdict":"NOT_TRIGGERED","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":0,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":1,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":2,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":3,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":4,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":5,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":6,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":7,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":8,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-model","i":9,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.model","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":0,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":1,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":2,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":3,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":4,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":5,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":6,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":7,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":8,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}
+{"name":"turnjolt","mode":"wrong-history","i":9,"status":409,"requests":1,"matched":0,"miss":true,"emitted":false,"reason":"body $.messages[0].content","verdict":"REPLAY_MISMATCH","source":"SDK","valid":true}

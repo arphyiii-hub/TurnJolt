@@ -1,0 +1,8 @@
+node_modules/
+.tmp/
+dist/
+*.tgz
+.turnjolt/
+.env
+.env.*
+__pycache__/

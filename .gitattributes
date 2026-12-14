@@ -1,0 +1,3 @@
+external/airline/upstream/** -text
+docs/licenses/*-LICENSE.txt -text
+docs/*.html -text

@@ -1,0 +1,1 @@
+{"name":"http","s":"chat","repeat":1,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":47.81}

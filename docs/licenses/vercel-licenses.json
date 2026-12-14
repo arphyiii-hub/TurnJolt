@@ -1,0 +1,58 @@
+[
+  {
+    "path": "node_modules/@ai-sdk/openai-compatible",
+    "version": "1.0.22",
+    "license": "Apache-2.0",
+    "files": {
+      "LICENSE": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529"
+    }
+  },
+  {
+    "path": "node_modules/@ai-sdk/provider",
+    "version": "2.0.0",
+    "license": "Apache-2.0",
+    "files": {
+      "LICENSE": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529"
+    }
+  },
+  {
+    "path": "node_modules/@ai-sdk/provider-utils",
+    "version": "3.0.12",
+    "license": "Apache-2.0",
+    "files": {
+      "LICENSE": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529"
+    }
+  },
+  {
+    "path": "node_modules/@standard-schema/spec",
+    "version": "1.1.0",
+    "license": "MIT",
+    "files": {
+      "LICENSE": "653b779005a3a4d64a7288c940f7b9a0e8f0b1e0375f6aa6af9473caf131e564"
+    }
+  },
+  {
+    "path": "node_modules/eventsource-parser",
+    "version": "3.1.1",
+    "license": "MIT",
+    "files": {
+      "LICENSE": "835eb611a23301b27115ca1be9f754c876e643ceb7fe63049c6b50609a1cafeb"
+    }
+  },
+  {
+    "path": "node_modules/json-schema",
+    "version": "0.4.0",
+    "license": "(AFL-2.1 OR BSD-3-Clause)",
+    "files": {
+      "LICENSE": "4e053c510d6f3e4724213a292c65142df68d069c40f558582bc4270914e16f77"
+    }
+  },
+  {
+    "path": "node_modules/zod",
+    "version": "4.1.12",
+    "license": "MIT",
+    "files": {
+      "LICENSE": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  }
+]

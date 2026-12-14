@@ -1,0 +1,14 @@
+{"name":"http","s":"chat","repeat":1,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":41.25}
+{"name":"http","s":"chat","repeat":1,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":6.07}
+{"name":"http","s":"chat","repeat":2,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":5.08}
+{"name":"http","s":"chat","repeat":2,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":4.73}
+{"name":"http","s":"chat","repeat":3,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":4.42}
+{"name":"http","s":"chat","repeat":3,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":4.45}
+{"name":"http","s":"chat","repeat":4,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":3.84}
+{"name":"http","s":"chat","repeat":4,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":3.68}
+{"name":"http","s":"chat","repeat":5,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":4.16}
+{"name":"http","s":"chat","repeat":5,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":5.6}
+{"name":"http","s":"chat","repeat":6,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":3.4}
+{"name":"http","s":"chat","repeat":6,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":3.05}
+{"name":"http","s":"chat","repeat":7,"buggy":false,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":3.54}
+{"name":"http","s":"chat","repeat":7,"buggy":true,"observed":{"observed":"chat","commits":1},"verdict":"PASS","expected":"PASS","valid":true,"diagnosis":"","trace":["chat","chat",1,"PASS",""],"ms":4.09}

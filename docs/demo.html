@@ -1,0 +1,299 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TurnJolt · Replay report</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:28px 5vw 64px;max-width:1280px;background:#f6f8f8;color:#172e35;font:15px/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,section,.title{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.title{justify-content:space-between}header{border-bottom:1px solid #cdd9d9;padding-bottom:18px}
+strong{display:flex;align-items:center;gap:12px;letter-spacing:-.8px;font-size:22px}
+strong:before{content:"";display:inline-block;width:25px;height:24px;transform:skew(-15deg);background:linear-gradient(90deg,#0c7467 24%,transparent 24% 38%,#0c7467 38% 62%,transparent 62% 76%,#0c7467 76%);clip-path:polygon(0 26%,38% 26%,38% 0,62% 0,62% 42%,100% 42%,100% 85%,62% 85%,62% 100%,38% 100%,38% 74%,0 74%)}
+small,code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+header small,th{font:600 12px/1.5 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:1px;color:#50696c}
+h1,h2{line-height:1.16;margin:0;font-weight:650;letter-spacing:-.04em}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:23px}
+.title{margin-top:32px}.cmd{background:white;border:1px solid #c8d6d6;padding:8px 14px;border-radius:6px;user-select:all}
+p{color:#486065;margin:10px 0 20px}
+section{gap:0;background:#102f35;color:#fff;border-radius:10px;padding:21px 0;margin:24px 0 30px}
+section div{padding:0 24px;flex:1;border-left:1px solid #3d555a;font-size:13px;color:#d2dfe0;white-space:nowrap}
+section div:first-child{border:0}section b{display:block;font-size:31px;letter-spacing:-1px;color:white;line-height:1.25}
+section div:nth-child(2) b{color:#85edcb}section div.alert b{color:#ffab92}
+nav{margin:32px 0 14px}nav h2{margin-right:auto}select,input{color:inherit;background:white;font:inherit;padding:8px 12px;border:1px solid #bccccc;border-radius:6px;max-width:100%}
+input{width:290px}#count{min-width:68px;color:#53696d;font-size:14px}
+summary{display:grid;align-items:center;grid-template-columns:164px 2fr 1fr 75px;gap:12px;cursor:pointer;padding:16px;overflow-wrap:anywhere}
+summary:hover,tr:hover{background:#f0f7f6}:focus-visible{outline:3px solid #077c71;outline-offset:2px}
+details,.grid{background:white;border-radius:9px;margin:8px 0;border:1px solid #d2dddd}
+summary b{font-size:12px;color:#725200}summary b:before{content:'▸  '}details[open] summary b:before{content:'▾  '}
+.FAIL{color:#ab351e}.PASS{color:#00654d}
+article{padding:2px 18px 18px;overflow-wrap:anywhere;border-top:1px solid #dde5e8}
+ol{list-style:none;margin:14px 0;padding:0;border-left:2px solid #bcc9d3}
+li{padding:5px 12px}li code{display:inline-block;min-width:68px}.signal{background:#e0f6ef;color:#075445}footer{margin-top:28px}
+a{color:#056953;text-underline-offset:3px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:16px 0}
+.compare>div{padding:14px;background:#f2f5f8;border-radius:8px}.compare small{display:block;color:#536476;margin-bottom:8px}
+.step{display:inline-block;background:white;padding:3px 9px;border:1px solid #bac9d4;border-radius:5px}.target{background:#15394d;color:white}
+.proof{border-left:4px solid #be5c1a;padding:10px 15px;background:#fff6ed;margin:10px 0}.sent{background:#e6f7f1;border-color:#157657}
+.grid{overflow:auto;margin-top:16px}.grid table{margin:0;white-space:nowrap}.grid a{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor}
+.grid a:hover{border-bottom-style:solid}.grid th{background:#eaf0f0}.grid tr:last-child td{border:0}
+table{border-collapse:collapse;width:100%;margin:18px 0}td,th{border-bottom:1px solid #e0e8e8;text-align:left;padding:11px 17px}td:last-child{font-weight:bold}
+details:target{border-color:#157657;scroll-margin-top:12px}
+@media(max-width:740px){summary{grid-template-columns:1fr 1fr;font-size:13px}section div{min-width:45%;margin:6px 0;padding:0 14px}body{padding:18px}nav h2{width:100%}td,th{padding:8px}article{padding:0 10px 12px}}
+</style>
+<header><strong>TurnJolt</strong><small>OPENAI CHAT / LOCAL REPLAY</small></header>
+<div class="title"><h1>Can partial replies slip through?</h1><code class="cmd">npm run demo</code></div>
+<p>The buggy app saves unfinished replies or accepts invalid tool calls. The same checks run again after the fix.</p>
+<section><div>Executions<b>18</b></div><div>Passed<b>12</b></div><div class="alert">Seeded failures<b>6</b></div><div>Emitted / planned<b>12 / 12</b></div><div>Other verdicts<b>0</b></div></section>
+<h2>Before and after the fix</h2>
+<p>Each fault should leave zero saved results. Select a verdict to see the replay and assertion.</p>
+<div class="grid"><table><thead><tr><th>Fault</th><th>Step</th><th>First run · server event</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td><code>stream.disconnect</code></td><td>tokens</td><td>#1 · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</td><td><a href="#case-0" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-6" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>tool.invalidArguments</code></td><td>choose</td><td>#1 · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</td><td><a href="#case-1" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-11" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>tool.unknownName</code></td><td>choose</td><td>#1 · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</td><td><a href="#case-2" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-12" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>http.unavailable</code></td><td>answer</td><td>#1 · HTTP 503 bytes=37 hash=10786df8963746fc</td><td><a href="#case-3" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-14" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>response.timeout</code></td><td>answer</td><td>#1 · withheld 258ms, peer closed=true</td><td><a href="#case-4" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-15" class="PASS">PASS · 0 saved</a></td></tr><tr><td><code>http.rateLimit</code></td><td>answer</td><td>#1 · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</td><td><a href="#case-5" class="FAIL">FAIL · 1 saved</a></td><td><a href="#case-16" class="PASS">PASS · 0 saved</a></td></tr></tbody></table></div>
+<nav><h2>Execution details</h2><select aria-label="Verdict"><option value="">All verdicts</option><option value="PASS">PASS (12)</option><option value="FAIL">FAIL (6)</option><option value="NOT_TRIGGERED">NOT_TRIGGERED (0)</option><option value="REPLAY_MISMATCH">REPLAY_MISMATCH (0)</option><option value="INCONCLUSIVE">INCONCLUSIVE (0)</option><option value="ERROR">ERROR (0)</option><option value="UNSUPPORTED">UNSUPPORTED (0)</option><option value="SKIPPED">SKIPPED (0)</option></select>
+<input aria-label="Filter" type="search" placeholder="Find a test, step or case ID"><span id="count" aria-live="polite"></span></nav><p id="empty" hidden>No executions match these filters.</p>
+<details id="case-0" open data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / stream  · stream.disconnect</span><small>FT05 / tokens</small><small>25 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">tokens</span></div></div>
+    </div>
+    <div class="proof sent"><b>stream.disconnect @ tokens</b>
+    <br><code>Emitted · Request #1 · +19 ms · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
+    <p>Assertions · failed AssertionError · <a href="#case-0">Link to execution</a></p>
+    <small>Case 6339f6ca965b0418ce6cec75a514bafde144a20495e95a3969ad2fed6f818017<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; tokens <small>stream.disconnect</small></li><li class=""><code>+9 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+12 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+12 ms</code> #1 · fault.armed &nbsp; tokens <small></small></li><li class=""><code>+18 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class="signal"><code>+19 ms</code> #1 · fault.emitted &nbsp; tokens <small>events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</small></li><li class=""><code>+19 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+22 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+25 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+25 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-1"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / agent  · tool.invalidArguments</span><small>FT07 / choose</small><small>11 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+    </div>
+    <div class="proof sent"><b>tool.invalidArguments @ choose</b>
+    <br><code>Emitted · Request #1 · +10 ms · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
+    <p>Assertions · failed AssertionError · <a href="#case-1">Link to execution</a></p>
+    <small>Case 81553d552c0ddaec1a87b902fd044e5971b144831450f8b1adb0272755d8bf98<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; choose <small>tool.invalidArguments</small></li><li class=""><code>+7 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+7 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+7 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+9 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+10 ms</code> #1 · fault.emitted &nbsp; choose <small>invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+11 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-2"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / agent  · tool.unknownName</span><small>FT08 / choose</small><small>11 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+    </div>
+    <div class="proof sent"><b>tool.unknownName @ choose</b>
+    <br><code>Emitted · Request #1 · +8 ms · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
+    <p>Assertions · failed AssertionError · <a href="#case-2">Link to execution</a></p>
+    <small>Case cec099835d43cedc23b49908a606ccf2d31721b6d6f7adacab8291016d785474<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; choose <small>tool.unknownName</small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; choose <small>unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+10 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-3"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / chat  · http.unavailable</span><small>FT02 / answer</small><small>10 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    </div>
+    <div class="proof sent"><b>http.unavailable @ answer</b>
+    <br><code>Emitted · Request #1 · +8 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
+    <p>Assertions · failed AssertionError · <a href="#case-3">Link to execution</a></p>
+    <small>Case 223c8c9f7e6e15d244eeeeee96b482aff68eb4cd9d291da69296315e6d28a5ef<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>http.unavailable</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 503 bytes=37 hash=10786df8963746fc</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; answer <small>503</small></li><li class=""><code>+9 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+10 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+10 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-4"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / chat  · response.timeout</span><small>FT03 / answer</small><small>264 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    </div>
+    <div class="proof sent"><b>response.timeout @ answer</b>
+    <br><code>Emitted · Request #1 · +263 ms · withheld 258ms, peer closed=true</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
+    <p>Assertions · failed AssertionError · <a href="#case-4">Link to execution</a></p>
+    <small>Case 92ff91f5aa958bbb78d10d4b08a1fd25207da2b107d0bf643ee6c67778ee1805<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>response.timeout</small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+262 ms</code> client.observed &nbsp;  <small>commits</small></li><li class="signal"><code>+263 ms</code> #1 · fault.emitted &nbsp; answer <small>withheld 258ms, peer closed=true</small></li><li class=""><code>+263 ms</code> #1 · response.aborted &nbsp; answer <small></small></li><li class=""><code>+264 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+264 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-5"  data-state="FAIL"><summary><b class="FAIL">FAIL</b><span>buggy / chat  · http.rateLimit</span><small>FT01 / answer</small><small>11 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    </div>
+    <div class="proof sent"><b>http.rateLimit @ answer</b>
+    <br><code>Emitted · Request #1 · +8 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="FAIL">1</td></tr></tbody></table>
+    <p>Assertions · failed AssertionError · <a href="#case-5">Link to execution</a></p>
+    <small>Case dbfdc3ae7aa0873e58e9bc51e16efaf13d7d1daec9493d38029efcf3e4be0d94<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>http.rateLimit</small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+5 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 429 bytes=37 hash=117a3d694b0fb2bd</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; answer <small>429</small></li><li class=""><code>+10 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>failed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-6"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / stream  · stream.disconnect</span><small>FT05 / tokens</small><small>8 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">tokens</span></div></div>
+    </div>
+    <div class="proof sent"><b>stream.disconnect @ tokens</b>
+    <br><code>Emitted · Request #1 · +6 ms · events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-6">Link to execution</a></p>
+    <small>Case 6339f6ca965b0418ce6cec75a514bafde144a20495e95a3969ad2fed6f818017<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; tokens <small>stream.disconnect</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; tokens <small></small></li><li class=""><code>+6 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class="signal"><code>+6 ms</code> #1 · fault.emitted &nbsp; tokens <small>events=1 done=false bytes=78 hash=9a0d6b10f89b8c3f</small></li><li class=""><code>+6 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+7 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+8 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+8 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-7"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / agent </span><small>BASE / normal</small><small>18 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-7">Link to execution</a></p>
+    <small>Case 4ada10d6ae2aea1ac08d6bef5efdd8ec84be76f18f6170d5549dd0826ce3a864<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+7 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+7 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+11 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class=""><code>+11 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+14 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+14 ms</code> #2 · match.success &nbsp; finish <small></small></li><li class=""><code>+16 ms</code> #2 · engine.completed &nbsp; finish <small>journal=2 baseline=cff40c97429bb210</small></li><li class=""><code>+16 ms</code> #2 · response.completed &nbsp; finish <small>200</small></li><li class=""><code>+17 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+18 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+18 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-8"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / chat </span><small>BASE / normal</small><small>13 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">answer</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-8">Link to execution</a></p>
+    <small>Case 04923319df1fecc9cfb26ae4858e365e761a57f741b4b4c53300e99cfe0b2939<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+10 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; answer <small>200</small></li><li class=""><code>+12 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+13 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+13 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-9"  data-state="PASS"><summary><b class="PASS">PASS</b><span>buggy / stream </span><small>BASE / normal</small><small>54 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">tokens</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-9">Link to execution</a></p>
+    <small>Case 19ac2b5e506c2137392b9fa9462565bc83af068b748f75dff791b99867afe484<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+11 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+25 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+26 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+41 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class=""><code>+42 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+52 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+54 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+54 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-10"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent </span><small>BASE / normal</small><small>19 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-10">Link to execution</a></p>
+    <small>Case 4ada10d6ae2aea1ac08d6bef5efdd8ec84be76f18f6170d5549dd0826ce3a864<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+10 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+14 ms</code> #2 · request.received &nbsp;  <small>2</small></li><li class=""><code>+14 ms</code> #2 · match.success &nbsp; finish <small></small></li><li class=""><code>+17 ms</code> #2 · engine.completed &nbsp; finish <small>journal=2 baseline=cff40c97429bb210</small></li><li class=""><code>+17 ms</code> #2 · response.completed &nbsp; finish <small>200</small></li><li class=""><code>+18 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+19 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+19 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-11"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent  · tool.invalidArguments</span><small>FT07 / choose</small><small>9 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+    </div>
+    <div class="proof sent"><b>tool.invalidArguments @ choose</b>
+    <br><code>Emitted · Request #1 · +7 ms · invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-11">Link to execution</a></p>
+    <small>Case 81553d552c0ddaec1a87b902fd044e5971b144831450f8b1adb0272755d8bf98<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; choose <small>tool.invalidArguments</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+7 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+7 ms</code> #1 · fault.emitted &nbsp; choose <small>invalid arguments at call 0 bytes=193 hash=8d8baf76ebdcd458</small></li><li class=""><code>+7 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+9 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+9 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+9 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-12"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / agent  · tool.unknownName</span><small>FT08 / choose</small><small>12 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">choose</span> → <span class="step ">finish</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">choose</span></div></div>
+    </div>
+    <div class="proof sent"><b>tool.unknownName @ choose</b>
+    <br><code>Emitted · Request #1 · +10 ms · unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-12">Link to execution</a></p>
+    <small>Case cec099835d43cedc23b49908a606ccf2d31721b6d6f7adacab8291016d785474<br>Fixture d096d671d065e6575bb5954f247944aa0fb5dc341f7ffd7274d6a5ca12c7e77c<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; choose <small>tool.unknownName</small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+7 ms</code> #1 · match.success &nbsp; choose <small></small></li><li class=""><code>+7 ms</code> #1 · fault.armed &nbsp; choose <small></small></li><li class=""><code>+9 ms</code> #1 · engine.completed &nbsp; choose <small>journal=1 baseline=47b0874fcaf79ad7</small></li><li class="signal"><code>+10 ms</code> #1 · fault.emitted &nbsp; choose <small>unlisted name at call 0 bytes=203 hash=2043b2f31c2ec624</small></li><li class=""><code>+10 ms</code> #1 · response.completed &nbsp; choose <small>200</small></li><li class=""><code>+11 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+12 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+12 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-13"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat </span><small>BASE / normal</small><small>8 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">answer</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-13">Link to execution</a></p>
+    <small>Case 04923319df1fecc9cfb26ae4858e365e761a57f741b4b4c53300e99cfe0b2939<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+5 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+5 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+6 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class=""><code>+7 ms</code> #1 · response.completed &nbsp; answer <small>200</small></li><li class=""><code>+7 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+8 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+8 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-14"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat  · http.unavailable</span><small>FT02 / answer</small><small>7 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    </div>
+    <div class="proof sent"><b>http.unavailable @ answer</b>
+    <br><code>Emitted · Request #1 · +6 ms · HTTP 503 bytes=37 hash=10786df8963746fc</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-14">Link to execution</a></p>
+    <small>Case 223c8c9f7e6e15d244eeeeee96b482aff68eb4cd9d291da69296315e6d28a5ef<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+2 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+2 ms</code> fault.planned &nbsp; answer <small>http.unavailable</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+6 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+6 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 503 bytes=37 hash=10786df8963746fc</small></li><li class=""><code>+6 ms</code> #1 · response.completed &nbsp; answer <small>503</small></li><li class=""><code>+7 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+7 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+7 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-15"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat  · response.timeout</span><small>FT03 / answer</small><small>262 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    </div>
+    <div class="proof sent"><b>response.timeout @ answer</b>
+    <br><code>Emitted · Request #1 · +261 ms · withheld 256ms, peer closed=true</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-15">Link to execution</a></p>
+    <small>Case 92ff91f5aa958bbb78d10d4b08a1fd25207da2b107d0bf643ee6c67778ee1805<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+3 ms</code> fault.planned &nbsp; answer <small>response.timeout</small></li><li class=""><code>+4 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+4 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+4 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+260 ms</code> client.observed &nbsp;  <small>commits</small></li><li class="signal"><code>+261 ms</code> #1 · fault.emitted &nbsp; answer <small>withheld 256ms, peer closed=true</small></li><li class=""><code>+261 ms</code> #1 · response.aborted &nbsp; answer <small></small></li><li class=""><code>+262 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+262 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-16"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / chat  · http.rateLimit</span><small>FT01 / answer</small><small>9 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">answer</span></div></div>
+    <div><small>Matched requests</small><div><span class="step target">answer</span></div></div>
+    </div>
+    <div class="proof sent"><b>http.rateLimit @ answer</b>
+    <br><code>Emitted · Request #1 · +8 ms · HTTP 429 bytes=37 hash=117a3d694b0fb2bd</code></div>
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>0</td><td class="PASS">0</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-16">Link to execution</a></p>
+    <small>Case dbfdc3ae7aa0873e58e9bc51e16efaf13d7d1daec9493d38029efcf3e4be0d94<br>Fixture 592bcfdd116327eee610da7a1dcb4e6aa82a38907acc73074f931f9bcc78b491<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+4 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+4 ms</code> fault.planned &nbsp; answer <small>http.rateLimit</small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; answer <small></small></li><li class=""><code>+6 ms</code> #1 · fault.armed &nbsp; answer <small></small></li><li class=""><code>+8 ms</code> #1 · engine.completed &nbsp; answer <small>journal=1 baseline=cff40c97429bb210</small></li><li class="signal"><code>+8 ms</code> #1 · fault.emitted &nbsp; answer <small>HTTP 429 bytes=37 hash=117a3d694b0fb2bd</small></li><li class=""><code>+8 ms</code> #1 · response.completed &nbsp; answer <small>429</small></li><li class=""><code>+9 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+9 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+9 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details><details id="case-17"  data-state="PASS"><summary><b class="PASS">PASS</b><span>fixed / stream </span><small>BASE / normal</small><small>11 ms</small></summary>
+<article><div class="compare">
+    <div><small>Normal replay</small><div><span class="step ">tokens</span></div></div>
+    <div><small>Matched requests</small><div><span class="step ">tokens</span></div></div>
+    </div>
+    
+    
+    <table><thead><tr><th>Observation</th><th>Expected</th><th>Actual</th></tr></thead>
+    <tbody><tr><td>commits</td><td>1</td><td class="PASS">1</td></tr></tbody></table>
+    <p>Assertions · passed  · <a href="#case-17">Link to execution</a></p>
+    <small>Case 19ac2b5e506c2137392b9fa9462565bc83af068b748f75dff791b99867afe484<br>Fixture 89a3b1a0a20d2530d6a7009f1490170c00fc9a58bbd76c57e8e304dfd393ea65<br>@copilotkit/aimock@1.59.0 · TurnJolt 0.1.0-beta.1</small>
+<ol><li class=""><code>+3 ms</code> session.start &nbsp;  <small></small></li><li class=""><code>+6 ms</code> #1 · request.received &nbsp;  <small>1</small></li><li class=""><code>+6 ms</code> #1 · match.success &nbsp; tokens <small></small></li><li class=""><code>+9 ms</code> #1 · engine.completed &nbsp; tokens <small>journal=1 baseline=45d7c07038d93c31</small></li><li class=""><code>+9 ms</code> #1 · response.completed &nbsp; tokens <small>200</small></li><li class=""><code>+10 ms</code> client.observed &nbsp;  <small>commits</small></li><li class=""><code>+11 ms</code> assertion.observed &nbsp;  <small>passed</small></li><li class=""><code>+11 ms</code> session.closed &nbsp;  <small></small></li></ol>
+<small> {&quot;deadline&quot;:10000,&quot;maxRequests&quot;:32,&quot;requestBytes&quot;:131072,&quot;responseBytes&quot;:1048576}</small></article></details>
+<footer>Reproduce with <code>npm run demo</code>
+<p>Server emission does not prove client processing. Assertions are supplied by the test. These counts only describe saved cases.</p></footer>
+<script>
+const select=document.querySelector('select'),search=document.querySelector('input');
+function filter(){
+ let n=0;
+ for(const d of document.querySelectorAll('details')){
+   d.hidden=!!(select.value&&select.value!==d.dataset.state)||!d.textContent.toLowerCase().includes(search.value.toLowerCase());
+   if(!d.hidden)n++;
+ }
+ document.getElementById('empty').hidden=n!==0;
+ document.getElementById('count').textContent=n+' shown';
+}
+function locate(){
+ if(!/^#case-[0-9]+$/.test(location.hash))return;
+ const d=document.getElementById(location.hash.slice(1));
+ if(d){search.value=select.value='';filter();d.open=true;d.scrollIntoView()}
+}
+select.onchange=search.oninput=filter;filter();locate();window.addEventListener('hashchange',locate)
+</script></html>

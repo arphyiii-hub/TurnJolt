@@ -1,0 +1,51 @@
+name: TurnJolt replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.15.0
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix external ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - run: node scripts/probe.mjs
+      - run: node scripts/smoke.mjs
+      - run: node scripts/summary.mjs --archive
+      - run: npm test
+      - run: npm run demo
+      - run: node --test external/vercel.test.mjs
+      - run: npm pack --dry-run --ignore-scripts
+  comparison:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [aimock, mock, http, compare, diagnostics]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24.15.0
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/vitest/vitest.mjs run --pool=threads benchmarks/${{ matrix.suite }}.test.ts --reporter=verbose
+      - name: Print new synthetic measurements including partial runs
+        if: always()
+        run: if [ -d .turnjolt/measurements ]; then find .turnjolt/measurements -name '*.ndjson' -type f -exec cat {} +; fi

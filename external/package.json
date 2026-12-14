@@ -1,0 +1,9 @@
+{
+  "name": "isolated-turnjolt-vercel-check",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "1.0.22",
+    "zod": "4.1.12"
+  }
+}

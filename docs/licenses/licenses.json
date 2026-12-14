@@ -1,0 +1,1128 @@
+[
+  {
+    "name": "@copilotkit/aimock",
+    "version": "1.59.0",
+    "license": "MIT",
+    "runtime": true,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "44d48309519f6e82f5d5e59ed5f3b14b2d142154c0313a44275cda83301fd725"
+    }
+  },
+  {
+    "name": "@jridgewell/resolve-uri",
+    "version": "3.1.3",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "b8778b155bfde5a28b023a558753c0fa058a52bb9de35c343c250be1bbcdedab"
+    }
+  },
+  {
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.6.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    }
+  },
+  {
+    "name": "@jridgewell/trace-mapping",
+    "version": "0.3.31",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "769d154fbde32a915af110b1123650bc79f4cbe675acc66e005265bf069c6c6c"
+    }
+  },
+  {
+    "name": "@oxc-project/types",
+    "version": "0.161.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+    }
+  },
+  {
+    "name": "@rolldown/binding-android-arm-eabi",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-android-arm64",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-darwin-arm64",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-darwin-x64",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-freebsd-x64",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-arm-gnueabihf",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-arm64-gnu",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-arm64-musl",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-ppc64-gnu",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-s390x-gnu",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-x64-gnu",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-linux-x64-musl",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-openharmony-arm64",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-wasm32-wasi",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-win32-arm64-msvc",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@rolldown/binding-win32-x64-msvc",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {},
+    "supplement": {
+      "path": "docs/licenses/rolldown-LICENSE.txt",
+      "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+    }
+  },
+  {
+    "name": "@rolldown/pluginutils",
+    "version": "1.1.2",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161"
+    }
+  },
+  {
+    "name": "@types/chai",
+    "version": "5.2.3",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  {
+    "name": "@types/deep-eql",
+    "version": "4.0.2",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  {
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  {
+    "name": "@types/node",
+    "version": "24.10.1",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  {
+    "name": "@typescript/typescript-aix-ppc64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-darwin-arm64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-darwin-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-freebsd-arm64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-freebsd-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-arm",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-arm64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-loong64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-mips64el",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-ppc64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-riscv64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-s390x",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-linux-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-netbsd-arm64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-netbsd-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-openbsd-arm64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-openbsd-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-sunos-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-win32-arm64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "@typescript/typescript-win32-x64",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "NOTICE.txt": "f5c708b59114507b8b27b48181b6883d106bbca0c1634bbee45b5e344237b66b"
+    }
+  },
+  {
+    "name": "@vitest/mocker",
+    "version": "5.1.2",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
+    }
+  },
+  {
+    "name": "@vitest/spy",
+    "version": "5.1.2",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
+    }
+  },
+  {
+    "name": "ajv",
+    "version": "8.20.0",
+    "license": "MIT",
+    "runtime": true,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+    }
+  },
+  {
+    "name": "assertion-error",
+    "version": "2.0.1",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "2130216d5ab4c02134f8247f32999feda0abe1eaf028218baeac445c19ce4cea"
+    }
+  },
+  {
+    "name": "chai",
+    "version": "6.3.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "b181da80336ff9dd1043fc8be1a764d7382363433319aa872e4d2cb5ce2a3066"
+    }
+  },
+  {
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    }
+  },
+  {
+    "name": "es-module-lexer",
+    "version": "2.3.2",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "8a4b6c44eebfb026d23719a348145a661a555568dbfdc11618ff2d0dd9306b00"
+    }
+  },
+  {
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "8a6dcbabe7179f9c8489c08a7d874d0f1e093ae7449e03756ccf87cb9d0e296e"
+    }
+  },
+  {
+    "name": "expect-type",
+    "version": "1.4.0",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "7c6cc83c84eaa249a85bf12fe3eedd831bb50c696e8890b5248223ae68c7b408"
+    }
+  },
+  {
+    "name": "fast-deep-equal",
+    "version": "3.1.3",
+    "license": "MIT",
+    "runtime": true,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+    }
+  },
+  {
+    "name": "fast-uri",
+    "version": "3.1.9",
+    "license": "BSD-3-Clause",
+    "runtime": true,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+    }
+  },
+  {
+    "name": "fdir",
+    "version": "6.5.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "9a39f2aadab11a3697edd668ff2d8ad885b649737b7ab4d3bf12b34e5ada0c86"
+    }
+  },
+  {
+    "name": "fsevents",
+    "version": "2.3.3",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": true,
+    "files": {}
+  },
+  {
+    "name": "json-schema-traverse",
+    "version": "1.0.0",
+    "license": "MIT",
+    "runtime": true,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+    }
+  },
+  {
+    "name": "lightningcss",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+    }
+  },
+  {
+    "name": "lightningcss-android-arm64",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-darwin-arm64",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-darwin-x64",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-freebsd-x64",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-linux-arm-gnueabihf",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-linux-arm64-gnu",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-linux-arm64-musl",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-linux-x64-gnu",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-linux-x64-musl",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-win32-arm64-msvc",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": false,
+    "installScript": false,
+    "files": {}
+  },
+  {
+    "name": "lightningcss-win32-x64-msvc",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+    }
+  },
+  {
+    "name": "magic-string",
+    "version": "1.4.5",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "1cbe51b907662f6cb1492b16c359384a595180bf0e4d101603ed525e75c4e484"
+    }
+  },
+  {
+    "name": "mock-llm",
+    "version": "0.2.3",
+    "license": "MIT",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "935e8a315bb653d7949103875f2abf256315358db3a938c66d21cfcf1eb43038"
+    }
+  },
+  {
+    "name": "nanoid",
+    "version": "3.3.20",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987"
+    }
+  },
+  {
+    "name": "napi-windows-process-start-time",
+    "version": "0.1.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "a5fe7fa0c6e92903feb544166a42404b617dc468301df3c9d722b56ed52bd143"
+    }
+  },
+  {
+    "name": "obug",
+    "version": "3.0.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "ee48679d379ca6b4493d5e231094d85f818dd9be40b1a4f234fb7ff657ee35d9"
+    }
+  },
+  {
+    "name": "openai",
+    "version": "7.74.0",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4"
+    }
+  },
+  {
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+    }
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+    }
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.35",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+    }
+  },
+  {
+    "name": "require-from-string",
+    "version": "2.0.2",
+    "license": "MIT",
+    "runtime": true,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "license": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+    }
+  },
+  {
+    "name": "rolldown",
+    "version": "1.4.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+      "THIRD-PARTY-LICENSE": "06ca95d152cebd84d9b67ca6db331a35918fc6a4958f7fb4c6f235a86f74f8e0"
+    }
+  },
+  {
+    "name": "source-map-js",
+    "version": "1.3.0",
+    "license": "BSD-3-Clause",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+    }
+  },
+  {
+    "name": "std-env",
+    "version": "4.3.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {},
+    "supplement": {
+      "path": "docs/licenses/std-LICENSE.txt",
+      "sha256": "a6f36438e46fb911859f3b9c4cad045ba64e1af3d8f4512c60258fa2d7552d28"
+    }
+  },
+  {
+    "name": "tinybench",
+    "version": "6.2.5",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "cebc084d54e6dd99e53292ddb4bc1cdb63d9bfcd9ce438fe3aa6eb106d79e2ea"
+    }
+  },
+  {
+    "name": "tinyexec",
+    "version": "1.5.1",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "f95f668fe64081ddb4153b322e34fdd719b991285ed08177d5ad7133b7988d92"
+    }
+  },
+  {
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f"
+    }
+  },
+  {
+    "name": "typescript",
+    "version": "7.0.2",
+    "license": "Apache-2.0",
+    "runtime": false,
+    "dev": true,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "NOTICE.txt": "f5c708b59114507b8b27b48181b6883d106bbca0c1634bbee45b5e344237b66b"
+    }
+  },
+  {
+    "name": "undici-types",
+    "version": "7.16.0",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
+    }
+  },
+  {
+    "name": "vite",
+    "version": "8.4.3",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": true,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE.md": "6f406a29f2fb7082b2a912cd0a4da7f90f4e1fa8f2ab02db252b1c651b600435"
+    }
+  },
+  {
+    "name": "vitest",
+    "version": "5.1.2",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE.md": "7f3ddf93a2280ef07bddd352939f5a09d345e1ffe619c518c010021344f22312"
+    }
+  },
+  {
+    "name": "why-is-node-running",
+    "version": "3.2.1",
+    "license": "MIT",
+    "runtime": false,
+    "dev": false,
+    "peer": false,
+    "installed": true,
+    "installScript": false,
+    "files": {
+      "LICENSE": "6a134e51aa31496c15a741592fc5d782b2dbf8d8b6b8524e15c8520ae0cd6374"
+    }
+  }
+]

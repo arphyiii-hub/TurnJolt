@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "caseId",
+    "fixtureHash",
+    "engine",
+    "sdkVersion",
+    "testName",
+    "verdict",
+    "faultEvidence",
+    "assertionOutcome",
+    "durationMs",
+    "events",
+    "warnings",
+    "flags",
+    "limits",
+    "evidenceRefs",
+    "divergence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fixtureHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "engine": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "sdkVersion": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "testName": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT_TRIGGERED",
+        "REPLAY_MISMATCH",
+        "INCONCLUSIVE",
+        "ERROR",
+        "UNSUPPORTED",
+        "SKIPPED"
+      ]
+    },
+    "durationMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "faultEvidence": {
+      "enum": [
+        "baseline",
+        "emitted",
+        "not_triggered",
+        "unsupported"
+      ]
+    },
+    "assertionOutcome": {
+      "enum": [
+        "passed",
+        "failed",
+        "not_observed"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 2048,
+      "items": {
+        "type": "object",
+        "required": [
+          "sequence",
+          "relativeMs",
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "sequence": {
+            "type": "integer"
+          },
+          "relativeMs": {
+            "type": "number"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "stepId": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "required": [
+        "kind",
+        "stepId",
+        "faultId"
+      ],
+      "properties": {
+        "stepId": {
+          "type": "string"
+        },
+        "faultId": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "flags": {
+      "type": "object"
+    },
+    "limits": {
+      "type": "object"
+    },
+    "evidenceRefs": {
+      "type": "array"
+    },
+    "divergence": {
+      "type": "boolean"
+    },
+    "assertionError": {
+      "type": "string"
+    },
+    "baselineSteps": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      }
+    },
+    "mismatch": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "observations": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "expected",
+          "actual"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
